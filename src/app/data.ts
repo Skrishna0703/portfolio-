@@ -1038,6 +1038,7 @@ export type SscResult = {
   totalMarks: string
   percentage: string
   result: string
+  marksheetImage: string
   subjects: SscSubjectResult[]
   gradeSubjects: SscGradeSubject[]
 }
@@ -1183,13 +1184,13 @@ export const education: Education[] = [
     status: "78.60%",
     institutionLogo: "/images/NEST.jpg",
     universityLogo: "/images/MSBSHSE.png",
-    marksheetPdf: "/documents/education/ssc/ssc-marksheet.pdf",
     sscResult: {
       schoolName: "New English School, Tulshi",
       examination: "March 2018",
       totalMarks: "393 / 500",
       percentage: "78.60%",
       result: "PASS",
+      marksheetImage: "/documents/education/ssc/ssc-marksheet.jpg",
       subjects: [
         { name: "Marathi (First Language)", obtainedMarks: 85, maximumMarks: 100 },
         { name: "Hindi (Second/Third Language)", obtainedMarks: 78, maximumMarks: 100 },

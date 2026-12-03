@@ -1368,6 +1368,10 @@ body { font-size: 16px; }
 .ssc-grade-results li { align-items: center; border-bottom: 1px solid rgba(38,28,24,.09); color: var(--coffee); display: flex; font-size: 12px; gap: 12px; justify-content: space-between; min-width: 0; padding: 10px 0; }
 .ssc-grade-results li span { overflow-wrap: anywhere; }
 .ssc-grade-results li strong { align-items: center; background: var(--paper); border: 1px solid rgba(184,117,85,.22); border-radius: 50%; color: var(--terracotta); display: inline-flex; flex: 0 0 30px; font-family: var(--mono); font-size: 10px; height: 30px; justify-content: center; width: 30px; }
+.ssc-marksheet-image { border-top: 1px solid var(--line); margin: 30px 0 0; padding-top: 24px; text-align: center; }
+.ssc-marksheet-image a { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; display: block; margin: 0 auto; max-width: 760px; overflow: hidden; padding: 10px; }
+.ssc-marksheet-image img { border-radius: 6px; display: block; height: auto; max-width: 100%; width: 100%; }
+.ssc-marksheet-image figcaption { color: var(--brown); font-family: var(--mono); font-size: 9px; letter-spacing: .04em; margin-top: 10px; }
 @media (max-width: 600px) {
   .ssc-result-card { border-radius: 14px; padding: 18px; }
   .ssc-result-heading { flex-direction: column; }

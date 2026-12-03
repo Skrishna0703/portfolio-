@@ -905,90 +905,14 @@ export function EducationDetail() {
                     ))}
                   </ul>
                 </div>
-              </motion.article>
-            )}
 
-            {item.marksheetPdf ? (
-              <>
-                <div className="marksheet-toolbar">
-                  <button
-                    type="button"
-                    className="preview-marksheet-btn"
-                    onClick={() =>
-                      setPreviewOpen((previous) => !previous)
-                    }
-                    aria-expanded={previewOpen}
-                  >
-                    {previewOpen ? (
-                      <EyeOff size={18} />
-                    ) : (
-                      <Eye size={18} />
-                    )}
-
-                    {previewOpen
-                      ? "Close Preview"
-                      : "Preview SSC Marksheet"}
-
-                    <ChevronRight
-                      size={17}
-                      className={
-                        previewOpen ? "preview-chevron-open" : ""
-                      }
-                    />
-                  </button>
-
-                  <a
-                    href={item.marksheetPdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="open-pdf-btn"
-                  >
-                    <ExternalLink size={17} />
-                    Open in New Tab
+                <figure className="ssc-marksheet-image">
+                  <a href={item.sscResult.marksheetImage} target="_blank" rel="noopener noreferrer" aria-label="Open the original SSC marksheet image in a new tab">
+                    <img src={item.sscResult.marksheetImage} alt="Original SSC marksheet image, March 2018" loading="lazy" />
                   </a>
-                </div>
-
-                {/* Custom SSC PDF Preview */}
-                <AnimatePresence initial={false}>
-                  {previewOpen && (
-                    <motion.div
-                      key={item.marksheetPdf}
-                      initial={{
-                        opacity: 0,
-                        height: 0,
-                        y: 20,
-                      }}
-                      animate={{
-                        opacity: 1,
-                        height: "auto",
-                        y: 0,
-                      }}
-                      exit={{
-                        opacity: 0,
-                        height: 0,
-                        y: 15,
-                      }}
-                      transition={{
-                        duration: reduceMotion ? 0.01 : 0.3,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      style={{ overflow: "hidden" }}
-                    >
-                      <PdfPreview
-                        pdfUrl={item.marksheetPdf}
-                        title="SSC Marksheet"
-                        downloadOriginal
-                        showOriginalFilename
-                        reduceMotion={reduceMotion}
-                      />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </>
-            ) : (
-              <p className="marksheet-pending">
-                SSC marksheet PDF will be available soon.
-              </p>
+                  <figcaption>Original SSC marksheet · {item.sscResult.examination}</figcaption>
+                </figure>
+              </motion.article>
             )}
           </section>
         )}
