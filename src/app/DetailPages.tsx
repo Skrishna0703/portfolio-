@@ -1008,11 +1008,15 @@ export function ExperienceDetail() {
         <SectionIntro label="02 / Skills and technologies" title="Relevant skills." />
         <div className="tag-list tech-badge-list experience-detail-keywords">{item.keywords.map((keyword) => <TechBadge compact key={keyword} name={keyword} />)}</div>
       </motion.section>}
-      {item.certificate && <motion.section className="case-section experience-detail-section" {...revealProps}>
+      {item.certificate && item.slug !== "gssoc-2025" && <motion.section className="case-section experience-detail-section" {...revealProps}>
         <SectionIntro label="03 / Supporting document" title={isContribution ? "Contribution certificate." : "Internship certificate."} />
         {item.certificate.toLowerCase().endsWith(".pdf") ? <PdfPreview pdfUrl={item.certificate} title={`${item.organization} certificate`} /> : <a className="experience-certificate" href={item.certificate} target="_blank" rel="noopener noreferrer"><img src={item.certificate} alt={`${item.organization} supporting document`} /></a>}
       </motion.section>}
       {item.slug === "gssoc-2025" && <GitHubDashboard />}
+      {item.slug === "gssoc-2025" && item.certificate && <motion.section className="case-section experience-detail-section" {...revealProps}>
+        <SectionIntro label="03 / Supporting document" title="Contribution certificate." />
+        {item.certificate.toLowerCase().endsWith(".pdf") ? <PdfPreview pdfUrl={item.certificate} title={`${item.organization} certificate`} /> : <a className="experience-certificate" href={item.certificate} target="_blank" rel="noopener noreferrer"><img src={item.certificate} alt={`${item.organization} supporting document`} /></a>}
+      </motion.section>}
       <nav className="experience-detail-pagination" aria-label="Experience navigation"><a href="/#experience"><ArrowLeft size={16} /> Back to experience</a></nav>
     </motion.main>
   </>
