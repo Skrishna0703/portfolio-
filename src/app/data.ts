@@ -997,6 +997,25 @@ export type EducationYear = {
   cgpa: string
 }
 
+export type DiplomaSemesterRecord = {
+  number: number
+  examinationSession: string
+  status?: "EX"
+  obtainedMarks?: number
+  maximumMarks?: number
+  percentage?: string
+  credits: number
+  marksheetImage?: string
+  marksheetLabel?: string
+}
+
+export type DiplomaSummary = {
+  aggregateMarks: string
+  overallPercentage: string
+  totalCredits: number
+  classification: string
+}
+
 export type Education = {
   slug: string
   qualification: string
@@ -1009,6 +1028,8 @@ export type Education = {
   marksheetImages?: string[]
   marksheetPdf?: string
   academicYears?: EducationYear[]
+  diplomaSemesters?: DiplomaSemesterRecord[]
+  diplomaSummary?: DiplomaSummary
 }
 
 export type AcademicSubject = {
@@ -1106,28 +1127,20 @@ export const education: Education[] = [
     institutionLogo: "/images/GP.jpg",
     universityLogo: "/images/MSBTE.png",
 
-    academicYears: [
-      {
-        title: "Second Year",
-        semesters: "Semester 3 + 4",
-        pdf: "/documents/education/diploma/second-year.pdf",
-        totalMarks: null,
-        obtainedMarks: null,
-        percentage: "",
-        sgpa: "",
-        cgpa: "",
-      },
-      {
-        title: "Third Year",
-        semesters: "Semester 5 + 6",
-        pdf: "/documents/education/diploma/third-year.pdf",
-        totalMarks: null,
-        obtainedMarks: null,
-        percentage: "",
-        sgpa: "",
-        cgpa: "",
-      },
+    diplomaSemesters: [
+      { number: 1, examinationSession: "Winter 2021", status: "EX", credits: 33, marksheetImage: "/documents/education/diploma/Shrikrishna Diploma Final Semester.jpg", marksheetLabel: "View final semester summary" },
+      { number: 2, examinationSession: "Winter 2021", status: "EX", credits: 34, marksheetImage: "/documents/education/diploma/Shrikrishna Diploma Final Semester.jpg", marksheetLabel: "View final semester summary" },
+      { number: 3, examinationSession: "Winter 2021", obtainedMarks: 643, maximumMarks: 750, percentage: "85.73%", credits: 31, marksheetImage: "/documents/education/diploma/sem 3.jpg" },
+      { number: 4, examinationSession: "Summer 2022", obtainedMarks: 548, maximumMarks: 750, percentage: "73.07%", credits: 30, marksheetImage: "/documents/education/diploma/Sem 4.jpg" },
+      { number: 5, examinationSession: "Winter 2022", obtainedMarks: 755, maximumMarks: 900, percentage: "83.89%", credits: 32, marksheetImage: "/documents/education/diploma/sem 5.jpg" },
+      { number: 6, examinationSession: "Summer 2023", obtainedMarks: 676, maximumMarks: 850, percentage: "79.53%", credits: 31, marksheetImage: "/documents/education/diploma/Shrikrishna Diploma Final Semester.jpg", marksheetLabel: "View final semester marksheet" },
     ],
+    diplomaSummary: {
+      aggregateMarks: "1431 / 1750",
+      overallPercentage: "81.77%",
+      totalCredits: 191,
+      classification: "First Class Distinction",
+    },
   },
 
   {

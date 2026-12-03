@@ -1297,6 +1297,54 @@ body { font-size: 16px; }
   overflow-wrap: anywhere;
 }
 
+/* Diploma semester-by-semester record */
+.diploma-academic-record { margin-top: 44px; }
+.diploma-semester-timeline { margin: 0 auto; max-width: 920px; padding: 0 0 8px 62px; position: relative; }
+.diploma-semester-timeline::before { background: linear-gradient(var(--terracotta), rgba(184,117,85,.2)); content: ""; left: 19px; position: absolute; top: 20px; bottom: 30px; width: 1px; }
+.diploma-semester-card { background: rgba(255,255,255,.9); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 9px 26px rgba(38,28,24,.045); margin-bottom: 18px; min-width: 0; padding: clamp(18px, 3vw, 28px); position: relative; transition: border-color .22s ease, box-shadow .22s ease; }
+.diploma-semester-card:hover { border-color: rgba(184,117,85,.55); box-shadow: 0 14px 32px rgba(38,28,24,.085); }
+.diploma-semester-marker { align-items: center; background: var(--ivory); border: 1px solid rgba(184,117,85,.45); border-radius: 50%; box-shadow: 0 0 0 6px var(--paper); color: var(--terracotta); display: flex; font-family: var(--mono); font-size: 10px; height: 40px; justify-content: center; left: -62px; position: absolute; top: 24px; width: 40px; }
+.diploma-semester-content { display: grid; gap: 16px 24px; grid-template-columns: minmax(0, 1fr) auto; min-width: 0; }
+.diploma-semester-heading { align-items: flex-start; display: flex; gap: 20px; grid-column: 1 / -1; justify-content: space-between; min-width: 0; }
+.diploma-semester-index, .diploma-summary-heading > span { color: var(--terracotta); font-family: var(--mono); font-size: 9px; letter-spacing: .09em; text-transform: uppercase; }
+.diploma-semester-heading h3 { color: var(--espresso); font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1.25; margin: 5px 0 3px; }
+.diploma-semester-heading p { color: var(--brown); font-size: 12px; margin: 0; }
+.diploma-percentage { color: var(--terracotta); font-family: var(--serif); font-size: clamp(25px, 3vw, 34px); font-weight: 600; line-height: 1; white-space: nowrap; }
+.diploma-ex-status { background: rgba(184,117,85,.1); border: 1px solid rgba(184,117,85,.25); border-radius: 999px; color: var(--terracotta); font-family: var(--mono); font-size: 13px; letter-spacing: .08em; padding: 8px 14px; }
+.diploma-semester-metrics { align-content: start; display: flex; flex-wrap: wrap; gap: 12px 32px; min-width: 0; }
+.diploma-semester-metrics > div { display: flex; flex-direction: column; gap: 3px; }
+.diploma-semester-metrics span, .diploma-summary-metrics span { color: var(--brown); font-family: var(--mono); font-size: 9px; letter-spacing: .045em; text-transform: uppercase; }
+.diploma-semester-metrics strong { color: var(--espresso); font-size: 14px; font-weight: 600; }
+.diploma-marksheet-link { align-items: center; border-top: 1px solid var(--line); color: var(--brown); display: flex; font-size: 10px; gap: 10px; grid-column: 1 / -1; justify-self: start; margin-top: 2px; padding-top: 13px; transition: color .2s ease; }
+.diploma-marksheet-link:hover { color: var(--terracotta); }
+.diploma-marksheet-link img { background: var(--ivory); border: 1px solid var(--line); border-radius: 5px; height: 54px; object-fit: cover; object-position: top; width: 76px; }
+.diploma-marksheet-link span { align-items: center; display: inline-flex; gap: 6px; }
+.diploma-aggregate-summary { background: var(--espresso); border: 1px solid rgba(38,28,24,.12); border-radius: 14px; color: var(--ivory); margin: 38px auto 0; max-width: 1020px; overflow: hidden; padding: clamp(22px, 4vw, 36px); }
+.diploma-summary-heading { border-bottom: 1px solid rgba(248,245,239,.16); padding-bottom: 18px; }
+.diploma-summary-heading > span { color: var(--sand); }
+.diploma-summary-heading h3 { color: var(--ivory); font-family: var(--serif); font-size: clamp(23px, 3vw, 32px); font-weight: 500; margin: 7px 0 0; }
+.diploma-summary-metrics { display: grid; gap: 18px; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 22px; }
+.diploma-summary-metrics > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.diploma-summary-metrics > div + div { border-left: 1px solid rgba(248,245,239,.16); padding-left: 18px; }
+.diploma-summary-metrics span { color: var(--sand); }
+.diploma-summary-metrics strong { color: var(--ivory); font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .diploma-semester-timeline { padding-left: 46px; }
+  .diploma-semester-timeline::before { left: 15px; }
+  .diploma-semester-marker { height: 32px; left: -46px; top: 22px; width: 32px; }
+  .diploma-semester-card { padding: 18px; }
+  .diploma-semester-heading h3 { font-size: 19px; }
+  .diploma-semester-metrics { gap: 12px 22px; }
+  .diploma-summary-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .diploma-summary-metrics > div + div { border-left: 0; padding-left: 0; }
+  .diploma-summary-metrics > div:nth-child(even) { border-left: 1px solid rgba(248,245,239,.16); padding-left: 14px; }
+  .diploma-summary-metrics > div:nth-child(n+3) { border-top: 1px solid rgba(248,245,239,.16); padding-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diploma-semester-card, .diploma-marksheet-link { transition: none; }
+  .diploma-semester-card:hover { transform: none !important; }
+}
+
 /* Original marksheet button */
 .marksheet-actions {
   display: flex;

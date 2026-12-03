@@ -77,6 +77,8 @@ import {
   portfolioAssets,
   projectPeriods,
   projects,
+  type DiplomaSemesterRecord,
+  type DiplomaSummary,
   type EducationYear,
 } from "./data"
 
@@ -371,6 +373,79 @@ function getYearMetrics(year: EducationYear) {
   ].filter((metric) => metric.value)
 }
 
+function DiplomaAcademicTimeline({
+  semesters,
+  summary,
+  reduceMotion,
+}: {
+  semesters: DiplomaSemesterRecord[]
+  summary: DiplomaSummary
+  reduceMotion: boolean
+}) {
+  return (
+    <div className="diploma-academic-record">
+      <div className="diploma-semester-timeline" aria-label="Diploma semester results">
+        {semesters.map((semester, index) => (
+          <motion.article
+            className={`diploma-semester-card ${semester.status === "EX" ? "is-exempt" : ""}`}
+            key={semester.number}
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: reduceMotion ? 0.01 : 0.38, delay: reduceMotion ? 0 : index * 0.06 }}
+            whileHover={reduceMotion ? undefined : { y: -3 }}
+          >
+            <span className="diploma-semester-marker" aria-hidden="true">{String(semester.number).padStart(2, "0")}</span>
+            <div className="diploma-semester-content">
+              <div className="diploma-semester-heading">
+                <div>
+                  <span className="diploma-semester-index">SEMESTER {String(semester.number).padStart(2, "0")}</span>
+                  <h3>{semester.status === "EX" ? "Exemption" : `Semester ${semester.number}`}</h3>
+                  <p>{semester.examinationSession}</p>
+                </div>
+                <strong className={semester.status === "EX" ? "diploma-ex-status" : "diploma-percentage"}>
+                  {semester.status ?? semester.percentage}
+                </strong>
+              </div>
+              <div className="diploma-semester-metrics">
+                {semester.obtainedMarks !== undefined && semester.maximumMarks !== undefined && (
+                  <div><span>Semester marks</span><strong>{semester.obtainedMarks} / {semester.maximumMarks}</strong></div>
+                )}
+                <div><span>Credits</span><strong>{semester.credits}</strong></div>
+              </div>
+              {semester.marksheetImage && (
+                <a className="diploma-marksheet-link" href={semester.marksheetImage} target="_blank" rel="noopener noreferrer">
+                  <img src={semester.marksheetImage} alt={`MSBTE ${semester.marksheetLabel ?? `semester ${semester.number}`} marksheet`} loading="lazy" />
+                  <span>{semester.marksheetLabel ?? "View original marksheet"}<ExternalLink size={14} aria-hidden="true" /></span>
+                </a>
+              )}
+            </div>
+          </motion.article>
+        ))}
+      </div>
+
+      <motion.aside
+        className="diploma-aggregate-summary"
+        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: reduceMotion ? 0.01 : 0.4 }}
+      >
+        <div className="diploma-summary-heading">
+          <span>Final aggregate · separate from semester results</span>
+          <h3>Diploma academic summary</h3>
+        </div>
+        <div className="diploma-summary-metrics">
+          <div><span>Aggregate marks</span><strong>{summary.aggregateMarks}</strong></div>
+          <div><span>Overall percentage</span><strong>{summary.overallPercentage}</strong></div>
+          <div><span>Total credits acquired</span><strong>{summary.totalCredits}</strong></div>
+          <div><span>Final classification</span><strong>{summary.classification}</strong></div>
+        </div>
+      </motion.aside>
+    </div>
+  )
+}
+
 export function EducationDetail() {
   const { slug } = useParams()
   const item = education.find((entry) => entry.slug === slug)
@@ -398,6 +473,7 @@ export function EducationDetail() {
   const isSsc = item.slug === "ssc"
 
   const years = item.academicYears ?? []
+  const diplomaSemesters = item.diplomaSemesters ?? []
   const selectedRecord = years[selectedYear]
   const selectedYearMetrics = selectedRecord
     ? getYearMetrics(selectedRecord)
@@ -418,7 +494,7 @@ export function EducationDetail() {
     : isDiploma
       ? [
           { label: "Overall result", value: item.status },
-          { label: "Academic year records", value: String(years.length) },
+          { label: "Recorded semesters", value: String(diplomaSemesters.length) },
           { label: "Study period", value: item.period },
         ]
       : [
@@ -515,14 +591,22 @@ export function EducationDetail() {
           <section className="case-section">
             <SectionIntro
               label="Academic performance"
-              title="Your academic journey, year by year."
+              title={isDegree ? "Your academic journey, year by year." : "Your diploma, semester by semester."}
               copy={
                 isDegree
                   ? "Explore your BE performance and original semester marksheets."
-                  : "Explore your Diploma performance and original semester marksheets."
+                  : "Explore each verified MSBTE semester result and its original marksheet."
               }
             />
 
+            {isDiploma && item.diplomaSummary ? (
+              <DiplomaAcademicTimeline
+                semesters={diplomaSemesters}
+                summary={item.diplomaSummary}
+                reduceMotion={reduceMotion}
+              />
+            ) : (
+              <>
             <div className="academic-year-grid">
               {years.map((year, index) => (
                 <motion.button
@@ -700,6 +784,8 @@ export function EducationDetail() {
                 </motion.div>
               )}
             </AnimatePresence>
+              </>
+            )}
           </section>
         )}
 
