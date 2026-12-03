@@ -376,15 +376,17 @@ function getYearMetrics(year: EducationYear) {
 function DiplomaAcademicTimeline({
   semesters,
   summary,
+  boardLogo,
   reduceMotion,
 }: {
   semesters: DiplomaSemesterRecord[]
   summary: DiplomaSummary
+  boardLogo?: string
   reduceMotion: boolean
 }) {
   return (
     <div className="diploma-academic-record">
-      <div className="diploma-semester-timeline" aria-label="Diploma semester results">
+      <div className="diploma-semester-grid" aria-label="Diploma semester results">
         {semesters.map((semester, index) => (
           <motion.article
             className={`diploma-semester-card ${semester.status === "EX" ? "is-exempt" : ""}`}
@@ -395,31 +397,43 @@ function DiplomaAcademicTimeline({
             transition={{ duration: reduceMotion ? 0.01 : 0.38, delay: reduceMotion ? 0 : index * 0.06 }}
             whileHover={reduceMotion ? undefined : { y: -3 }}
           >
-            <span className="diploma-semester-marker" aria-hidden="true">{String(semester.number).padStart(2, "0")}</span>
-            <div className="diploma-semester-content">
-              <div className="diploma-semester-heading">
-                <div>
-                  <span className="diploma-semester-index">SEMESTER {String(semester.number).padStart(2, "0")}</span>
-                  <h3>{semester.status === "EX" ? "Exemption" : `Semester ${semester.number}`}</h3>
-                  <p>{semester.examinationSession}</p>
-                </div>
-                <strong className={semester.status === "EX" ? "diploma-ex-status" : "diploma-percentage"}>
-                  {semester.status ?? semester.percentage}
-                </strong>
+            {semester.marksheetImage ? (
+              <a className="diploma-certificate-preview" href={semester.marksheetImage} target="_blank" rel="noopener noreferrer" aria-label={`Open original ${semester.marksheetLabel ?? `semester ${semester.number}`} marksheet`}>
+                <img src={semester.marksheetImage} alt={`MSBTE ${semester.marksheetLabel ?? `semester ${semester.number}`} marksheet preview`} loading="lazy" />
+              </a>
+            ) : (
+              <div className="diploma-certificate-preview diploma-certificate-empty" aria-label="No individual marksheet image available">
+                <span>{String(semester.number).padStart(2, "0")}</span>
               </div>
-              <div className="diploma-semester-metrics">
-                {semester.obtainedMarks !== undefined && semester.maximumMarks !== undefined && (
-                  <div><span>Semester marks</span><strong>{semester.obtainedMarks} / {semester.maximumMarks}</strong></div>
-                )}
-                <div><span>Credits</span><strong>{semester.credits}</strong></div>
+            )}
+            <div className="diploma-semester-brand-row">
+              <div className="diploma-board-mark">
+                {boardLogo && <img src={boardLogo} alt="" loading="lazy" />}
               </div>
-              {semester.marksheetImage && (
-                <a className="diploma-marksheet-link" href={semester.marksheetImage} target="_blank" rel="noopener noreferrer">
-                  <img src={semester.marksheetImage} alt={`MSBTE ${semester.marksheetLabel ?? `semester ${semester.number}`} marksheet`} loading="lazy" />
-                  <span>{semester.marksheetLabel ?? "View original marksheet"}<ExternalLink size={14} aria-hidden="true" /></span>
-                </a>
-              )}
+              <span className="diploma-semester-badge">{semester.status === "EX" ? "EXEMPTION" : "MSBTE MARKSHEET"}</span>
             </div>
+            <div className="diploma-semester-title-row">
+              <div>
+                <span className="diploma-semester-index">DIPLOMA SEMESTER {String(semester.number).padStart(2, "0")}</span>
+                <h3>Semester {semester.number}</h3>
+              </div>
+              {semester.status && <strong className="diploma-ex-status">{semester.status}</strong>}
+            </div>
+            <div className="diploma-semester-details">
+              <div><span>Examination</span><strong>{semester.examinationSession}</strong></div>
+              {semester.obtainedMarks !== undefined && semester.maximumMarks !== undefined && (
+                <>
+                  <div><span>Marks</span><strong>{semester.obtainedMarks} / {semester.maximumMarks}</strong></div>
+                  <div><span>Percentage</span><strong className="diploma-card-percentage">{semester.percentage}</strong></div>
+                </>
+              )}
+              <div className="diploma-card-credits"><span>Credits</span><strong>{semester.credits}</strong></div>
+            </div>
+            {semester.marksheetImage && (
+              <a className="diploma-marksheet-link" href={semester.marksheetImage} target="_blank" rel="noopener noreferrer">
+                <span>{semester.marksheetLabel ?? "View Marksheet"}<ExternalLink size={15} aria-hidden="true" /></span>
+              </a>
+            )}
           </motion.article>
         ))}
       </div>
@@ -603,6 +617,7 @@ export function EducationDetail() {
               <DiplomaAcademicTimeline
                 semesters={diplomaSemesters}
                 summary={item.diplomaSummary}
+                boardLogo={item.universityLogo}
                 reduceMotion={reduceMotion}
               />
             ) : (
