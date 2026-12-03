@@ -916,7 +916,7 @@ export const projectPeriods: ProjectPeriod[] = [
   { projectSlug: "mental-wellness", start: "2025-05", end: "2025-06" },
   { projectSlug: "career-aligner", start: "2025-06", end: "2025-07" },
   { projectSlug: "tomato", start: "2025-07", end: "2025-09" },
-  { projectSlug: "haritnavinya", start: "2025-08", end: "Present" },
+  { projectSlug: "haritnavinya", start: "2025-08", end: "2026-07" },
 ]
 export const skillGroups = [
   {
