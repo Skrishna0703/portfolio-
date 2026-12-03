@@ -217,19 +217,22 @@ export function GitHubDashboard() {
 
   return <section className="gh-dashboard case-section experience-detail-section" aria-labelledby="gh-dashboard-title">
     <div className="gh-dashboard-inner">
-      <div className="gh-section-heading">
-        <div>
-          <span className="gh-eyebrow">GITHUB REPOSITORY / LIVE ANALYTICS</span>
-          <h2 id="gh-dashboard-title">Food-Del <span>repository activity.</span></h2>
-          <p>A full-stack food delivery platform with a modern user interface, backend, and admin dashboard, described in the repository README. Repository-wide activity is shown separately from verified activity by your GitHub account.</p>
+      <div className="gh-dashboard-intro">
+        <span className="gh-eyebrow">GITHUB REPOSITORY / LIVE ANALYTICS</span>
+        <div className="gh-repo-hero gh-reveal">
+          <div className="gh-repo-hero-copy">
+            <div className="gh-repo-identity"><BrandGitHubIcon /><strong>{data?.repo.full_name ?? "Skrishna0703 / Food-Del"}</strong><span className="gh-public-label">{data ? (data.repo.private ? "PRIVATE" : "PUBLIC") : "GITHUB"}</span><span className={`gh-live-label${data ? "" : error ? " gh-live-error" : " gh-live-pending"}`}><i /> {data ? "LIVE" : error ? "UNAVAILABLE" : "CONNECTING"}</span></div>
+            <h2 id="gh-dashboard-title">Food-Del <span>repository analytics.</span></h2>
+            <p>A full-stack food delivery platform with a modern user interface, backend, and admin dashboard, described in the repository README. Repository-wide activity is shown separately from verified activity by your GitHub account.</p>
+          </div>
+          <div className="gh-repo-hero-actions">
+            <div className="gh-refresh-meta"><span>{loading ? "Refreshing GitHub data" : lastRefreshed ? `Updated ${lastRefreshed}` : "Waiting for GitHub data"}</span><button type="button" onClick={() => void refresh(true)} disabled={loading} aria-label="Refresh GitHub analytics"><RefreshCw size={15} className={loading ? "gh-spinning" : ""} /></button></div>
+            <a className="gh-repo-button" href={REPO} target="_blank" rel="noopener noreferrer"><BrandGitHubIcon /> View repository <ArrowUpRight size={15} /></a>
+          </div>
+          <span className="gh-repo-hero-mark" aria-hidden="true">GH</span>
         </div>
-      <a className="gh-repo-button" href={REPO} target="_blank" rel="noopener noreferrer"><BrandGitHubIcon /> View repository <ArrowUpRight size={15} /></a>
       </div>
 
-      <div className="gh-repo-bar">
-        <div className="gh-repo-identity"><BrandGitHubIcon /><strong>{data?.repo.full_name ?? "Skrishna0703 / Food-Del"}</strong><span className="gh-public-label">{data ? (data.repo.private ? "PRIVATE" : "PUBLIC") : "GITHUB"}</span><span className={`gh-live-label${data ? "" : error ? " gh-live-error" : " gh-live-pending"}`}><i /> {data ? "LIVE" : error ? "UNAVAILABLE" : "CONNECTING"}</span></div>
-        <div className="gh-refresh-meta">{loading ? "Refreshing GitHub data…" : lastRefreshed ? `Updated ${lastRefreshed}` : "Waiting for GitHub data"}<button type="button" onClick={() => void refresh(true)} disabled={loading} aria-label="Refresh GitHub analytics"><RefreshCw size={15} className={loading ? "gh-spinning" : ""} /></button></div>
-      </div>
 
       {error && <div className="gh-error" role="status"><p>{error}</p><button type="button" onClick={() => void refresh(true)}>Retry</button></div>}
       {!data && loading && <div className="gh-metrics-grid" aria-label="Loading repository metrics">{Array.from({ length: 8 }, (_, index) => <div className="gh-skeleton" key={index} />)}</div>}
