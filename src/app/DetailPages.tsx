@@ -1,4 +1,5 @@
 import { PdfPreview } from "./PdfPreview"
+import { GitHubDashboard } from "./GitHubDashboard"
 import { useEffect, useState, useRef } from "react"
 import type { ReactNode } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
@@ -1011,6 +1012,7 @@ export function ExperienceDetail() {
         <SectionIntro label="03 / Supporting document" title={isContribution ? "Contribution certificate." : "Internship certificate."} />
         {item.certificate.toLowerCase().endsWith(".pdf") ? <PdfPreview pdfUrl={item.certificate} title={`${item.organization} certificate`} /> : <a className="experience-certificate" href={item.certificate} target="_blank" rel="noopener noreferrer"><img src={item.certificate} alt={`${item.organization} supporting document`} /></a>}
       </motion.section>}
+      {item.slug === "gssoc-2025" && <GitHubDashboard />}
       <nav className="experience-detail-pagination" aria-label="Experience navigation"><a href="/#experience"><ArrowLeft size={16} /> Back to experience</a></nav>
     </motion.main>
   </>
