@@ -1021,6 +1021,27 @@ export type DiplomaCertificate = {
   completionDate: string
 }
 
+export type SscSubjectResult = {
+  name: string
+  obtainedMarks: number
+  maximumMarks: number
+}
+
+export type SscGradeSubject = {
+  name: string
+  grade: string
+}
+
+export type SscResult = {
+  schoolName: string
+  examination: string
+  totalMarks: string
+  percentage: string
+  result: string
+  subjects: SscSubjectResult[]
+  gradeSubjects: SscGradeSubject[]
+}
+
 export type Education = {
   slug: string
   qualification: string
@@ -1036,6 +1057,7 @@ export type Education = {
   diplomaSemesters?: DiplomaSemesterRecord[]
   diplomaSummary?: DiplomaSummary
   diplomaCertificate?: DiplomaCertificate
+  sscResult?: SscResult
 }
 
 export type AcademicSubject = {
@@ -1156,12 +1178,34 @@ export const education: Education[] = [
     qualification: "SSC (10th)",
     institution: "Rayat Shikshan Sanstha's New English School Tulshi",
     board:
-      "Maharashtra State Board of Secondary & Higher Secondary Education, Pune",
+      "Maharashtra State Board of Secondary and Higher Secondary Education, Pune",
     period: "June 2017 - March 2018",
     status: "78.60%",
     institutionLogo: "/images/NEST.jpg",
     universityLogo: "/images/MSBSHSE.png",
     marksheetPdf: "/documents/education/ssc/ssc-marksheet.pdf",
+    sscResult: {
+      schoolName: "New English School, Tulshi",
+      examination: "March 2018",
+      totalMarks: "393 / 500",
+      percentage: "78.60%",
+      result: "PASS",
+      subjects: [
+        { name: "Marathi (First Language)", obtainedMarks: 85, maximumMarks: 100 },
+        { name: "Hindi (Second/Third Language)", obtainedMarks: 78, maximumMarks: 100 },
+        { name: "English (Second/Third Language)", obtainedMarks: 69, maximumMarks: 100 },
+        { name: "Mathematics", obtainedMarks: 77, maximumMarks: 100 },
+        { name: "Science & Technology", obtainedMarks: 65, maximumMarks: 100 },
+        { name: "Social Sciences", obtainedMarks: 84, maximumMarks: 100 },
+      ],
+      gradeSubjects: [
+        { name: "Milk & Milk Products", grade: "A" },
+        { name: "Health & Physical Education", grade: "A" },
+        { name: "Social Service", grade: "A" },
+        { name: "Personality Development", grade: "A" },
+        { name: "Information Communication Technology", grade: "A" },
+      ],
+    },
   },
 ]
 

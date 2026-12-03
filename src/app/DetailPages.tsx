@@ -545,6 +545,13 @@ export function EducationDetail() {
           { label: "Semester results shown", value: String(diplomaSemesters.length) },
           { label: "Study period", value: item.period },
         ]
+    : isSsc && item.sscResult
+      ? [
+          { label: "Examination", value: item.sscResult.examination },
+          { label: "Total marks", value: item.sscResult.totalMarks },
+          { label: "Percentage", value: item.sscResult.percentage },
+          { label: "Result", value: item.sscResult.result },
+        ]
       : [
           { label: "Overall result", value: item.status },
           { label: "Qualification", value: item.qualification },
@@ -845,25 +852,61 @@ export function EducationDetail() {
             <SectionIntro
               label="SSC academic record"
               title="Secondary School Certificate."
-              copy="Explore your SSC academic performance and original marksheet."
+              copy="March 2018 examination results from New English School, Tulshi."
             />
 
-            <div className="education-performance-strip">
-              <div>
-                <span>Overall result</span>
-                <strong>{item.status}</strong>
-              </div>
+            {item.sscResult && (
+              <motion.article
+                className="ssc-result-card"
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: reduceMotion ? 0.01 : 0.4 }}
+              >
+                <div className="ssc-result-heading">
+                  <div>
+                    <Eyebrow>SSC / Class 10 · {item.sscResult.examination}</Eyebrow>
+                    <h2>{item.sscResult.schoolName}</h2>
+                    <p>{item.board}</p>
+                  </div>
+                  <span className="ssc-pass-badge"><Check size={15} aria-hidden="true" /> {item.sscResult.result}</span>
+                </div>
 
-              <div>
-                <span>Qualification</span>
-                <strong>{item.qualification}</strong>
-              </div>
+                <div className="ssc-overall-result">
+                  <div><span>Overall percentage</span><strong>{item.sscResult.percentage}</strong></div>
+                  <div><span>Total marks</span><strong>{item.sscResult.totalMarks}</strong></div>
+                </div>
 
-              <div>
-                <span>Study period</span>
-                <strong>{item.period}</strong>
-              </div>
-            </div>
+                <div className="ssc-subject-results">
+                  <div className="ssc-subject-heading">
+                    <div><span>Examination marks</span><h3>Subject-wise results</h3></div>
+                    <span>Obtained / Maximum</span>
+                  </div>
+                  <div className="ssc-subject-table-wrap">
+                    <table className="ssc-subject-table">
+                      <thead><tr><th scope="col">Subject</th><th scope="col">Marks</th></tr></thead>
+                      <tbody>
+                        {item.sscResult.subjects.map((subject) => (
+                          <tr key={subject.name}>
+                            <th scope="row">{subject.name}</th>
+                            <td>{subject.obtainedMarks} / {subject.maximumMarks}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div className="ssc-grade-results">
+                  <div><span>Separate grade-based subjects</span><h3>Additional subjects</h3></div>
+                  <ul>
+                    {item.sscResult.gradeSubjects.map((subject) => (
+                      <li key={subject.name}><span>{subject.name}</span><strong>{subject.grade}</strong></li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.article>
+            )}
 
             {item.marksheetPdf ? (
               <>

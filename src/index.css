@@ -1339,6 +1339,46 @@ body { font-size: 16px; }
 .diploma-summary-metrics > div + div { border-left: 1px solid rgba(248,245,239,.16); padding-left: 18px; }
 .diploma-summary-metrics span { color: var(--sand); }
 .diploma-summary-metrics strong { color: var(--ivory); font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+
+/* SSC result and subject marks */
+.ssc-result-card { background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 14px 38px rgba(38,28,24,.07); margin: 42px auto 0; max-width: 1050px; overflow: hidden; padding: clamp(20px, 4vw, 42px); }
+.ssc-result-heading { align-items: flex-start; border-bottom: 1px solid var(--line); display: flex; gap: 20px; justify-content: space-between; padding-bottom: 25px; }
+.ssc-result-heading h2 { color: var(--espresso); font-family: var(--serif); font-size: clamp(22px, 3vw, 31px); font-weight: 600; line-height: 1.25; margin: 8px 0 5px; }
+.ssc-result-heading p { color: var(--brown); font-size: 13px; line-height: 1.6; margin: 0; max-width: 740px; }
+.ssc-pass-badge { align-items: center; background: rgba(89,111,76,.1); border: 1px solid rgba(89,111,76,.24); border-radius: 999px; color: #526846; display: inline-flex; flex: 0 0 auto; font-family: var(--mono); font-size: 10px; gap: 6px; letter-spacing: .08em; padding: 9px 13px; }
+.ssc-overall-result { background: var(--espresso); border-radius: 12px; color: var(--ivory); display: grid; grid-template-columns: 1fr 1fr; margin-top: 24px; overflow: hidden; }
+.ssc-overall-result > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: clamp(18px, 3vw, 28px); }
+.ssc-overall-result > div + div { border-left: 1px solid rgba(248,245,239,.17); }
+.ssc-overall-result span, .ssc-subject-heading > div > span, .ssc-grade-results > div > span { color: var(--sand); font-family: var(--mono); font-size: 9px; letter-spacing: .07em; text-transform: uppercase; }
+.ssc-overall-result strong { color: var(--ivory); font-family: var(--serif); font-size: clamp(24px, 3.3vw, 36px); font-weight: 600; line-height: 1.25; }
+.ssc-subject-results { margin-top: 30px; }
+.ssc-subject-heading { align-items: end; display: flex; gap: 16px; justify-content: space-between; margin-bottom: 13px; }
+.ssc-subject-heading > div > span, .ssc-grade-results > div > span { color: var(--terracotta); }
+.ssc-subject-heading h3, .ssc-grade-results h3 { color: var(--espresso); font-family: var(--serif); font-size: 21px; font-weight: 600; margin: 4px 0 0; }
+.ssc-subject-heading > span { color: var(--brown); font-family: var(--mono); font-size: 9px; }
+.ssc-subject-table-wrap { overflow: hidden; }
+.ssc-subject-table { border-collapse: collapse; table-layout: fixed; width: 100%; }
+.ssc-subject-table th, .ssc-subject-table td { border-bottom: 1px solid var(--line); padding: 13px 14px; text-align: left; }
+.ssc-subject-table thead th { background: rgba(184,117,85,.08); color: var(--brown); font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; }
+.ssc-subject-table thead th:first-child { width: 72%; }
+.ssc-subject-table tbody th { color: var(--espresso); font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+.ssc-subject-table tbody td { color: var(--espresso); font-family: var(--mono); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.ssc-grade-results { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 23px; }
+.ssc-grade-results ul { display: grid; gap: 9px 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 16px 0 0; padding: 0; }
+.ssc-grade-results li { align-items: center; border-bottom: 1px solid rgba(38,28,24,.09); color: var(--coffee); display: flex; font-size: 12px; gap: 12px; justify-content: space-between; min-width: 0; padding: 10px 0; }
+.ssc-grade-results li span { overflow-wrap: anywhere; }
+.ssc-grade-results li strong { align-items: center; background: var(--paper); border: 1px solid rgba(184,117,85,.22); border-radius: 50%; color: var(--terracotta); display: inline-flex; flex: 0 0 30px; font-family: var(--mono); font-size: 10px; height: 30px; justify-content: center; width: 30px; }
+@media (max-width: 600px) {
+  .ssc-result-card { border-radius: 14px; padding: 18px; }
+  .ssc-result-heading { flex-direction: column; }
+  .ssc-overall-result { margin-top: 18px; }
+  .ssc-overall-result > div { padding: 16px 13px; }
+  .ssc-subject-table th, .ssc-subject-table td { padding: 11px 8px; }
+  .ssc-subject-table tbody th { font-size: 11px; }
+  .ssc-subject-table tbody td { font-size: 10px; }
+  .ssc-subject-heading > span { display: none; }
+  .ssc-grade-results ul { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 700px) {
   .diploma-semester-grid { gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .diploma-semester-card { padding: 12px; }
