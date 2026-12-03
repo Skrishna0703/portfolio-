@@ -1109,7 +1109,7 @@ body { font-size: 16px; }
   flex-direction: column;
   min-width: 0;
   width: 100%;
-  min-height: 330px;
+  min-height: 560px;
   padding: 25px;
   text-align: left;
   color: var(--espresso);
@@ -1122,6 +1122,13 @@ body { font-size: 16px; }
     box-shadow 0.3s ease,
     transform 0.3s ease;
 }
+
+.academic-year-preview { align-items: center; aspect-ratio: 1.58; background: var(--paper); border: 1px solid rgba(73,51,41,.11); border-radius: 13px; display: grid; gap: 7px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 14px; max-height: 210px; overflow: hidden; padding: 8px; }
+.academic-year-preview img { background: #fff; border: 1px solid rgba(73,51,41,.08); border-radius: 5px; height: 100%; min-width: 0; object-fit: contain; width: 100%; }
+.academic-year-brand-row { align-items: center; display: flex; justify-content: space-between; margin: 2px 0 12px; }
+.academic-year-board-mark { align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 9px; display: flex; height: 40px; justify-content: center; overflow: hidden; padding: 5px; width: 48px; }
+.academic-year-board-mark img { height: 100%; object-fit: contain; width: 100%; }
+.academic-year-badge { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; color: var(--brown); font-family: var(--mono); font-size: 8px; letter-spacing: .045em; padding: 7px 10px; }
 
 .academic-year-card:hover {
   border-color: var(--terracotta);
@@ -1231,6 +1238,11 @@ body { font-size: 16px; }
   border: 1px solid var(--line);
   border-radius: 10px;
 }
+.be-marksheet-image-pages { display: grid; gap: 15px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 26px; }
+.be-marksheet-image-pages a { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; color: var(--brown); display: flex; flex-direction: column; gap: 9px; min-width: 0; overflow: hidden; padding: 10px; transition: border-color .2s ease, box-shadow .2s ease; }
+.be-marksheet-image-pages a:hover { border-color: var(--terracotta); box-shadow: 0 10px 24px rgba(38,28,24,.08); }
+.be-marksheet-image-pages img { background: #fff; border: 1px solid rgba(73,51,41,.08); border-radius: 5px; display: block; height: auto; width: 100%; }
+.be-marksheet-image-pages span { font-family: var(--mono); font-size: 9px; text-transform: uppercase; }
 
 /* Selected year heading */
 .selected-year-heading {
@@ -1486,6 +1498,10 @@ body { font-size: 16px; }
     min-height: 0;
     padding: 22px;
   }
+
+  .academic-year-preview { max-height: none; }
+  .be-marksheet-image-pages { gap: 9px; }
+  .be-marksheet-image-pages a { padding: 6px; }
 
   .academic-year-card h3 {
     font-size: 22px;

@@ -558,10 +558,6 @@ export function EducationDetail() {
           { label: "Study period", value: item.period },
         ]
 
-  const pdfTitle = isSsc
-    ? "SSC Marksheet"
-    : `${selectedRecord?.title ?? "Academic"} Marksheet`
-
   return (
     <>
       <Header />
@@ -686,6 +682,21 @@ export function EducationDetail() {
                   whileHover={reduceMotion ? undefined : { y: -3 }}
                   aria-pressed={selectedYear === index}
                 >
+                  {year.previewImages && (
+                    <div className="academic-year-preview" aria-hidden="true">
+                      {year.previewImages.map((imagePath) => (
+                        <img key={imagePath} src={imagePath} alt="" loading="lazy" />
+                      ))}
+                    </div>
+                  )}
+                  {year.previewImages && (
+                    <div className="academic-year-brand-row">
+                      <span className="academic-year-board-mark">
+                        {item.universityLogo && <img src={item.universityLogo} alt="" loading="lazy" />}
+                      </span>
+                      <span className="academic-year-badge">B.E. MARKSHEET</span>
+                    </div>
+                  )}
                   <div className="year-card-top">
                     <span className="year-number">
                       0{index + 1}
@@ -757,7 +768,7 @@ export function EducationDetail() {
                   )}
 
 
-                  {/* PDF Actions */}
+                  {/* Marksheet actions */}
                   {selectedRecord.pdf ? (
                     <div className="marksheet-toolbar">
                       <button
@@ -776,7 +787,9 @@ export function EducationDetail() {
 
                         {previewOpen
                           ? "Close Preview"
-                          : "Preview Marksheet"}
+                          : selectedRecord.previewImages
+                            ? "Preview Marksheet Images"
+                            : "Preview Marksheet"}
 
                         <ChevronRight
                           size={17}
@@ -793,7 +806,7 @@ export function EducationDetail() {
                         className="open-pdf-btn"
                       >
                         <ExternalLink size={17} />
-                        Open in New Tab
+                        Open Original PDF
                       </a>
                     </div>
                   ) : (
@@ -802,11 +815,11 @@ export function EducationDetail() {
                     </p>
                   )}
 
-                  {/* Custom Animated PDF Preview */}
+                  {/* Converted year marksheet page images */}
                   <AnimatePresence initial={false}>
-                    {previewOpen && selectedRecord.pdf && (
+                    {previewOpen && selectedRecord.previewImages && (
                       <motion.div
-                        key={selectedRecord.pdf}
+                        key={selectedRecord.title}
                         initial={{
                           opacity: 0,
                           height: 0,
@@ -828,13 +841,14 @@ export function EducationDetail() {
                         }}
                         style={{ overflow: "hidden" }}
                       >
-                        <PdfPreview
-                          pdfUrl={selectedRecord.pdf}
-                          title={pdfTitle}
-                        downloadOriginal
-                        showOriginalFilename
-                        reduceMotion={reduceMotion}
-                        />
+                        <div className="be-marksheet-image-pages">
+                          {selectedRecord.previewImages.map((imagePath, pageIndex) => (
+                            <a href={imagePath} target="_blank" rel="noopener noreferrer" key={imagePath}>
+                              <img src={imagePath} alt={`${selectedRecord.title} marksheet page ${pageIndex + 1}`} loading="lazy" />
+                              <span>Page {pageIndex + 1}</span>
+                            </a>
+                          ))}
+                        </div>
                       </motion.div>
                     )}
                   </AnimatePresence>

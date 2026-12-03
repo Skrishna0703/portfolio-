@@ -990,6 +990,7 @@ export type EducationYear = {
   title: string
   semesters: string
   pdf: string
+  previewImages?: string[]
   totalMarks: number | null
   obtainedMarks: number | null
   percentage: string
@@ -1117,6 +1118,7 @@ export const education: Education[] = [
         title: "Second Year",
         semesters: "Semester 3 + 4",
         pdf: "/documents/education/be/second-year.pdf",
+        previewImages: ["/images/education/be/second-year-page-1.png", "/images/education/be/second-year-page-2.png"],
         totalMarks: 1900,
         obtainedMarks: 1425,
         percentage: "75.00%",
@@ -1127,6 +1129,7 @@ export const education: Education[] = [
         title: "Third Year",
         semesters: "Semester 5 + 6",
         pdf: "/documents/education/be/third-year.pdf",
+        previewImages: ["/images/education/be/third-year-page-1.png", "/images/education/be/third-year-page-2.png"],
         totalMarks: 1800,
         obtainedMarks: 1393,
         percentage: "77.39%",
@@ -1137,6 +1140,7 @@ export const education: Education[] = [
         title: "Fourth Year",
         semesters: "Semester 7 + 8",
         pdf: "/documents/education/be/fourth-year.pdf",
+        previewImages: ["/images/education/be/fourth-year-page-1.png", "/images/education/be/fourth-year-page-2.png"],
         totalMarks: 1500,
         obtainedMarks: 1215,
         percentage: "81.00%",
