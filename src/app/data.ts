@@ -1108,16 +1108,6 @@ export const education: Education[] = [
 
     academicYears: [
       {
-        title: "First Year",
-        semesters: "Semester 1 + 2",
-        pdf: "/documents/education/diploma/first-year.pdf",
-        totalMarks: null,
-        obtainedMarks: null,
-        percentage: "",
-        sgpa: "",
-        cgpa: "",
-      },
-      {
         title: "Second Year",
         semesters: "Semester 3 + 4",
         pdf: "/documents/education/diploma/second-year.pdf",
