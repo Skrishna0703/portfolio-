@@ -1323,6 +1323,13 @@ body { font-size: 16px; }
 .diploma-marksheet-link { align-items: center; border-top: 1px solid var(--line); color: var(--terracotta); display: flex; font-size: 11px; font-weight: 600; justify-content: space-between; margin-top: auto; padding-top: 15px; transition: color .2s ease; }
 .diploma-marksheet-link:hover { color: var(--terracotta); }
 .diploma-marksheet-link span { align-items: center; display: inline-flex; gap: 6px; }
+.diploma-certificate-card { border-color: rgba(184,117,85,.28); }
+.diploma-certificate-details { margin-top: 18px; }
+.diploma-certificate-details > div:first-child { grid-column: auto; }
+.diploma-certificate-actions { align-items: center; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; margin-top: auto; padding-top: 15px; }
+.diploma-certificate-actions a { align-items: center; color: var(--terracotta); display: inline-flex; font-size: 11px; font-weight: 600; gap: 6px; transition: color .2s ease; }
+.diploma-certificate-actions a:last-child { color: var(--brown); }
+.diploma-certificate-actions a:hover { color: var(--espresso); }
 .diploma-aggregate-summary { background: var(--espresso); border: 1px solid rgba(38,28,24,.12); border-radius: 14px; color: var(--ivory); margin: 38px auto 0; max-width: 1020px; overflow: hidden; padding: clamp(22px, 4vw, 36px); }
 .diploma-summary-heading { border-bottom: 1px solid rgba(248,245,239,.16); padding-bottom: 18px; }
 .diploma-summary-heading > span { color: var(--sand); }

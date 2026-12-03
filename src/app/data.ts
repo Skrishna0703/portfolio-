@@ -1016,6 +1016,11 @@ export type DiplomaSummary = {
   classification: string
 }
 
+export type DiplomaCertificate = {
+  image: string
+  completionDate: string
+}
+
 export type Education = {
   slug: string
   qualification: string
@@ -1030,6 +1035,7 @@ export type Education = {
   academicYears?: EducationYear[]
   diplomaSemesters?: DiplomaSemesterRecord[]
   diplomaSummary?: DiplomaSummary
+  diplomaCertificate?: DiplomaCertificate
 }
 
 export type AcademicSubject = {
@@ -1128,13 +1134,15 @@ export const education: Education[] = [
     universityLogo: "/images/MSBTE.png",
 
     diplomaSemesters: [
-      { number: 1, examinationSession: "Winter 2021", status: "EX", credits: 33, marksheetImage: "/documents/education/diploma/Shrikrishna Diploma Final Semester.jpg", marksheetLabel: "View final semester summary" },
-      { number: 2, examinationSession: "Winter 2021", status: "EX", credits: 34, marksheetImage: "/documents/education/diploma/Shrikrishna Diploma Final Semester.jpg", marksheetLabel: "View final semester summary" },
       { number: 3, examinationSession: "Winter 2021", obtainedMarks: 643, maximumMarks: 750, percentage: "85.73%", credits: 31, marksheetImage: "/documents/education/diploma/sem 3.jpg" },
       { number: 4, examinationSession: "Summer 2022", obtainedMarks: 548, maximumMarks: 750, percentage: "73.07%", credits: 30, marksheetImage: "/documents/education/diploma/Sem 4.jpg" },
       { number: 5, examinationSession: "Winter 2022", obtainedMarks: 755, maximumMarks: 900, percentage: "83.89%", credits: 32, marksheetImage: "/documents/education/diploma/sem 5.jpg" },
       { number: 6, examinationSession: "Summer 2023", obtainedMarks: 676, maximumMarks: 850, percentage: "79.53%", credits: 31, marksheetImage: "/documents/education/diploma/Shrikrishna Diploma Final Semester.jpg", marksheetLabel: "View final semester marksheet" },
     ],
+    diplomaCertificate: {
+      image: "/documents/education/diploma/diploma certificate.jpg",
+      completionDate: "29 June 2023",
+    },
     diplomaSummary: {
       aggregateMarks: "1431 / 1750",
       overallPercentage: "81.77%",

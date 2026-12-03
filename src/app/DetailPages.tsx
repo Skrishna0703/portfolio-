@@ -78,6 +78,7 @@ import {
   projectPeriods,
   projects,
   type DiplomaSemesterRecord,
+  type DiplomaCertificate,
   type DiplomaSummary,
   type EducationYear,
 } from "./data"
@@ -376,11 +377,13 @@ function getYearMetrics(year: EducationYear) {
 function DiplomaAcademicTimeline({
   semesters,
   summary,
+  certificate,
   boardLogo,
   reduceMotion,
 }: {
   semesters: DiplomaSemesterRecord[]
   summary: DiplomaSummary
+  certificate?: DiplomaCertificate
   boardLogo?: string
   reduceMotion: boolean
 }) {
@@ -436,6 +439,37 @@ function DiplomaAcademicTimeline({
             )}
           </motion.article>
         ))}
+        {certificate && (
+          <motion.article
+            className="diploma-semester-card diploma-certificate-card"
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: reduceMotion ? 0.01 : 0.38, delay: reduceMotion ? 0 : semesters.length * 0.06 }}
+            whileHover={reduceMotion ? undefined : { y: -3 }}
+          >
+            <a className="diploma-certificate-preview" href={certificate.image} target="_blank" rel="noopener noreferrer" aria-label="Open original Diploma in Computer Technology certificate">
+              <img src={certificate.image} alt="Diploma in Computer Technology certificate" loading="lazy" />
+            </a>
+            <div className="diploma-semester-brand-row">
+              <div className="diploma-board-mark">{boardLogo && <img src={boardLogo} alt="" loading="lazy" />}</div>
+              <span className="diploma-semester-badge">DIPLOMA CERTIFICATE</span>
+            </div>
+            <div className="diploma-semester-title-row">
+              <div>
+                <span className="diploma-semester-index">QUALIFICATION AWARDED</span>
+                <h3>Diploma in Computer Technology</h3>
+              </div>
+            </div>
+            <div className="diploma-semester-details diploma-certificate-details">
+              <div><span>Completion date</span><strong>{certificate.completionDate}</strong></div>
+            </div>
+            <div className="diploma-certificate-actions">
+              <a href={certificate.image} target="_blank" rel="noopener noreferrer">View Certificate <ExternalLink size={14} aria-hidden="true" /></a>
+              <a href={certificate.image} download="diploma-in-computer-technology-certificate.jpg">Download <FileDown size={15} aria-hidden="true" /></a>
+            </div>
+          </motion.article>
+        )}
       </div>
 
       <motion.aside
@@ -508,7 +542,7 @@ export function EducationDetail() {
     : isDiploma
       ? [
           { label: "Overall result", value: item.status },
-          { label: "Recorded semesters", value: String(diplomaSemesters.length) },
+          { label: "Semester results shown", value: String(diplomaSemesters.length) },
           { label: "Study period", value: item.period },
         ]
       : [
@@ -617,6 +651,7 @@ export function EducationDetail() {
               <DiplomaAcademicTimeline
                 semesters={diplomaSemesters}
                 summary={item.diplomaSummary}
+                certificate={item.diplomaCertificate}
                 boardLogo={item.universityLogo}
                 reduceMotion={reduceMotion}
               />
