@@ -811,7 +811,13 @@ function ResearchPublicationCard({
       <h3>{publication.title}</h3>
       <div className="research-card-journal">
         <span>Journal</span>
-        <p>{publication.journal}</p>
+        <div className="research-card-publisher">
+          <img src={publication.publisherLogo} alt={`${publication.publisherName} logo`} loading="lazy" />
+          <div>
+            <p>{publication.journal}</p>
+            <small>{publication.publisherName}</small>
+          </div>
+        </div>
       </div>
       <div className="research-card-publication-meta">
         <div><span>Publication</span><p>{publication.publication}</p></div>
@@ -829,15 +835,23 @@ function ResearchPublicationCard({
       <div className="research-card-topics" aria-label="Research topics">
         {publication.topics.map((topic) => <span key={topic}>{topic}</span>)}
       </div>
-      <a
-        className="research-card-link"
-        href={publication.pdfUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Read ${publication.title} research paper (opens in a new tab)`}
-      >
-        <span>Read Research Paper</span><ArrowUpRight size={17} aria-hidden="true" />
-      </a>
+      <div className="research-card-actions">
+        <a
+          className="research-card-link"
+          href={publication.pdfUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Read ${publication.title} research paper (opens in a new tab)`}
+        >
+          <span>Read Research Paper</span><ArrowUpRight size={17} aria-hidden="true" />
+        </a>
+        {publication.publicationUrl && <a className="research-card-link research-card-link-secondary" href={publication.publicationUrl} target="_blank" rel="noopener noreferrer">
+          <span>{publication.doi ? "Publisher Page" : "Publisher PDF"}</span><ArrowUpRight size={17} aria-hidden="true" />
+        </a>}
+        {publication.doi && <a className="research-card-doi" href={`https://doi.org/${publication.doi}`} target="_blank" rel="noopener noreferrer" aria-label={`Open DOI ${publication.doi}`}>
+          DOI: {publication.doi}
+        </a>}
+      </div>
       <span className="research-card-watermark" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
     </motion.article>
   );

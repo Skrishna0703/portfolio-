@@ -1431,6 +1431,10 @@ export type ResearchPublication = {
   topics: string[]
   reportedResult?: string
   pdfUrl: string
+  publisherLogo: string
+  publisherName: string
+  publicationUrl?: string
+  doi?: string
 }
 
 export const researchPublications: ResearchPublication[] = [
@@ -1440,6 +1444,9 @@ export const researchPublications: ResearchPublication[] = [
     authors: ["Aniruddha Gunjal", "Kunal Gangurde", "Tejas Paigude", "Omkar Tagade", "Shrikrishna Sutar"],
     journal: "International Journal of Enhanced Research in Management & Computer Applications",
     publication: "Volume 13, Issue 4, April 2024",
+    publisherLogo: "/images/research/er-publications.png",
+    publisherName: "ER Publications",
+    publicationUrl: "https://www.erpublications.com/uploaded_files/download/a-gunjal-k-gangurde-t-paigude-o-tagade-s-sutar_mygJE.pdf",
     description: "Research on a banking account management application supporting account operations and banking tasks, with PHP, HTML, and MySQL.",
     context: "Presented at ICRETETM-2024, organized by GSMCOE, Pune, on 22–23 April 2024.",
     topics: ["PHP", "HTML", "MySQL"],
@@ -1452,6 +1459,10 @@ export const researchPublications: ResearchPublication[] = [
     journal: "International Journal on Advanced Computer Theory and Engineering",
     publication: "Volume 15, Issue 2s (2026), pages 54–62",
     published: "19 May 2026",
+    publisherLogo: "/images/research/mri-india-journals.png",
+    publisherName: "MRI India Journals",
+    publicationUrl: "https://journals.mriindia.com/index.php/ijacte/article/view/2972",
+    doi: "10.65521/ijacte.v15i2S.2972",
     description: "Research on CNN-based plant disease classification using leaf images and its application in a broader smart-agriculture decision-support system.",
     topics: ["CNN", "MobileNetV2", "Python", "Image processing"],
     reportedResult: "The paper reports 88.4% accuracy for the proposed CNN model.",
