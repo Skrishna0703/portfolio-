@@ -1,0 +1,17 @@
+# Dependencies and package-manager caches
+node_modules/
+.pnpm-store/
+
+# Generated build output
+dist/
+dist-ssr/
+coverage/
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

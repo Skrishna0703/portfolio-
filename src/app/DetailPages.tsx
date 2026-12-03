@@ -1,6 +1,7 @@
 import { PdfPreview } from "./PdfPreview"
 import { useEffect, useState, useRef } from "react"
-import { AnimatePresence, motion } from "motion/react"
+import type { ReactNode } from "react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 // import HTMLFlipBook from "react-pageflip"
 // import { Document, Page as PdfPage, pdfjs } from "react-pdf"
 
@@ -19,6 +20,47 @@ import {
   Sparkles,
   X,
   FileText,
+  Monitor,
+
+  UserRound,
+  Coins,
+  Wallet,
+  ChartNoAxesCombined,
+  LayoutDashboard,
+    Utensils,
+  ShoppingCart,
+  ShieldCheck,
+  CreditCard,
+   HeartHandshake,
+  Palette,
+  Compass,
+   FileSearch,
+  Brain,
+  BriefcaseBusiness,
+  Target,
+  FilePenLine,
+  FileDown,
+} from "lucide-react"
+
+import {
+
+  MessageCircle,
+  Sprout,
+  ScanSearch,
+  CloudSun,
+  TriangleAlert,
+  TrendingUp,
+  Map,
+  MapPin,
+  Users,
+  Search,
+Image as ImageIcon,
+  MonitorSmartphone,
+  RefreshCw,
+
+  History,
+  Smartphone,
+  Bot,
 } from "lucide-react"
 
 import {
@@ -27,12 +69,15 @@ import {
 } from "lucide-react"
 
 import { Link, useParams } from "react-router"
+import { Header } from "./Navigation"
 import {
   beAcademicRecord,
   education,
   experiences,
   portfolioAssets,
+  projectPeriods,
   projects,
+  type EducationYear,
 } from "./data"
 
 import { TechBadge, TechLogo } from "./Tech"
@@ -47,30 +92,16 @@ import {
 } from "./ui"
 
 
-function DetailHeader() {
-  return (
-    <header className="detail-header">
-      <Link className="brand" to="/">
-        <span className="brand-mark">SS</span>
-        <span>Shrikrishna Sutar</span>
-      </Link>
-      <ButtonLink to="/" variant="text">
-        <ArrowLeft size={16} /> Portfolio home
-      </ButtonLink>
-    </header>
-  )
-}
-
 function NotFound({ type }: { type: string }) {
   useEffect(() => {
-    document.title = `${type} not found · Shrikrishna Sutar`
+    document.title = `${type} not found Â· Shrikrishna Sutar`
   }, [type])
   return (
     <>
-      <DetailHeader />
+      <Header />
       <main className="not-found">
-        <Eyebrow>404 · {type}</Eyebrow>
-        <Title>That page isn’t in the portfolio.</Title>
+        <Eyebrow>404 Â· {type}</Eyebrow>
+        <Title>That page isnâ€™t in the portfolio.</Title>
         <p>The requested entry may have moved or is not available.</p>
         <ButtonLink to="/">Return home</ButtonLink>
       </main>
@@ -78,330 +109,286 @@ function NotFound({ type }: { type: string }) {
   )
 }
 
-function Gallery({
-  title,
-  accent,
-  images = [],
-}: {
-  title: string
-  accent: string
-  images?: string[]
-}) {
+const featureIconMap = {
+  chatbot: MessageCircle,
+  crop: Sprout,
+  disease: ScanSearch,
+  weather: CloudSun,
+  disaster: TriangleAlert,
+  market: TrendingUp,
+  soil: Map,
+  testing: MapPin,
+  connect: Users,
+  search: Search,
+  dashboard: MonitorSmartphone,
+  refresh: RefreshCw,
+ image: ImageIcon,
+  coins: Coins,
+  "user-round": UserRound,
+  "credit-card": CreditCard,
+  "cloud-sun": CloudSun,
+  monitor: Monitor,
+   history: History,
+  smartphone: Smartphone,
+  bot: Bot,
+   wallet: Wallet,
+  "chart-no-axes-combined": ChartNoAxesCombined,
+    utensils: Utensils,
+  "layout-dashboard": LayoutDashboard,
+  "shopping-cart": ShoppingCart,
+  "shield-check": ShieldCheck,
+    "heart-handshake": HeartHandshake,
+  palette: Palette,
+  compass: Compass,
+  "file-search": FileSearch,
+  brain: Brain,
+  "briefcase-business": BriefcaseBusiness,
+  target: Target,
+  "file-pen-line": FilePenLine,
+  "file-down": FileDown,
+
+
+  default: Sparkles,
+}
+
+function ProjectScreenshotGallery({ title, images }: { title: string; images: string[] }) {
   const [active, setActive] = useState<number | null>(null)
-  const labels = [
-    "Landing page",
-    "Dashboard / main feature",
-    "Important workflow",
-    "Responsive mobile view",
-  ]
-  return (
-    <>
-      <div className="gallery-grid">
-        {labels.map((label, index) => (
-          <button
-            className="gallery-item"
-            onClick={() => setActive(index)}
-            key={label}
-          >
-            <PlaceholderImage
-              label={`${title} · ${label}`}
-              accent={accent}
-              src={images[index]}
-            />
-            <span>
-              {label}
-              <Maximize2 size={15} />
-            </span>
-          </button>
-        ))}
-      </div>
-      <AnimatePresence>
-        {active !== null && (
-          <motion.div
-            className="lightbox"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Screenshot preview"
-          >
-            <button
-              className="lightbox-close"
-              onClick={() => setActive(null)}
-              aria-label="Close image preview"
-            >
-              <X />
-            </button>
-            <motion.div
-              initial={{ scale: 0.95 }}
-              animate={{ scale: 1 }}
-              className="lightbox-content"
-            >
-              <PlaceholderImage
-                label={`${title} · ${labels[active]}`}
-                accent={accent}
-                tall
-              />
-              <p>{labels[active]} · Replace with supplied project screenshot</p>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
-  )
+  if (!images.length) return null
+  return <>
+    <div className="project-gallery-grid">
+      {images.map((image, index) => <button className="project-gallery-item" key={image} type="button" onClick={() => setActive(index)} aria-label={`View screenshot ${index + 1} of ${title}`}>
+        <img src={image} alt={`${title} screenshot ${index + 1}`} loading="lazy" />
+        <span>Screenshot {String(index + 1).padStart(2, "0")} <Maximize2 size={15} /></span>
+      </button>)}
+    </div>
+    <AnimatePresence>
+      {active !== null && <motion.div className="lightbox" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-label={`${title} screenshot preview`} onClick={() => setActive(null)}>
+        <button className="lightbox-close" type="button" onClick={() => setActive(null)} aria-label="Close screenshot preview"><X /></button>
+        <div className="project-lightbox-content" onClick={(event) => event.stopPropagation()}>
+          <img src={images[active]} alt={`${title} screenshot ${active + 1}`} />
+          <p>{title} · Screenshot {String(active + 1).padStart(2, "0")}</p>
+        </div>
+      </motion.div>}
+    </AnimatePresence>
+  </>
+}
+
+function formatProjectPeriodDate(value: string) {
+  if (value === "Present") return value
+  const [year, month] = value.split("-").map(Number)
+  return new Intl.DateTimeFormat("en", { month: "short", year: "numeric" }).format(new Date(year, month - 1, 1))
+}
+
+function ProjectJourneyCard({
+  number,
+  category,
+  badge,
+  title,
+  children,
+}: {
+  number: number
+  category: string
+  badge?: string
+  title: string
+  children: ReactNode
+}) {
+  const formattedNumber = String(number).padStart(2, "0")
+  return <article className="project-journey-card">
+    <div className="project-journey-card-topline">
+      <span>{category}</span>
+      {badge && <span className="project-journey-card-badge">{badge}</span>}
+    </div>
+    <h3>{title}</h3>
+    <div className="project-journey-card-content">{children}</div>
+    <span className="project-journey-card-number" aria-hidden="true">{formattedNumber}</span>
+  </article>
 }
 
 export function ProjectDetail() {
   const { slug } = useParams()
   const project = projects.find((item) => item.slug === slug)
+  const reduceMotion = useReducedMotion() ?? false
   useEffect(() => {
     if (project) document.title = `${project.title} · Shrikrishna Sutar`
     window.scrollTo(0, 0)
   }, [project])
   if (!project) return <NotFound type="Project" />
+
+  const screenshotMap = portfolioAssets.projectScreenshots as Record<string, string[]>
+  const screenshots = screenshotMap[project.slug] ?? []
   const index = projects.indexOf(project)
   const previous = projects[(index - 1 + projects.length) % projects.length]
   const next = projects[(index + 1) % projects.length]
-  const architecture = project.stack.some((item) =>
-    ["Node.js", "Express.js", "Next.js"].includes(item),
-  )
+  const related = projects.filter((item) => item.slug !== project.slug).slice(0, 2)
+  const projectPeriod = projectPeriods.find((period) => period.projectSlug === project.slug)
+  const displayedStatus = projectPeriod?.end === "Present" ? "Ongoing" : project.status
+  const hasTimeline = Boolean(projectPeriod?.start || projectPeriod?.end || project.startDate || project.endDate)
+  const timelineEvents = projectPeriod
     ? [
-        "User interface",
-        "Application / API layer",
-        project.stack.includes("MongoDB") ? "MongoDB" : "External services",
-        "Third-party APIs",
+        { label: "START", date: formatProjectPeriodDate(projectPeriod.start), title: "Project started" },
+        projectPeriod.end === "Present"
+          ? { label: "CURRENT", date: "Present", title: "Ongoing" }
+          : { label: "END", date: formatProjectPeriodDate(projectPeriod.end), title: "Project period end" },
       ]
     : [
-        "User interface",
-        "Client-side logic",
-        "External API",
-        "Rendered response",
+        ...(project.startDate ? [{ label: "START", date: project.startDate, title: "Project started" }] : []),
+        ...(project.endDate ? [{ label: "END", date: project.endDate, title: "Project period end" }] : []),
       ]
-  return (
-    <>
-      <DetailHeader />
-      <motion.main
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.45 }}
-      >
-        <section className="case-hero">
-          <div className="case-hero-copy">
-            <Eyebrow>{project.category}</Eyebrow>
-            <Title as="h1">{project.title}</Title>
-            <p>{project.description}</p>
-            <div className="button-row">
-              <ButtonLink to="#" disabled>
-                <ExternalLink size={16} /> Live demo pending
-              </ButtonLink>
-              <ButtonLink to="#" variant="outline" disabled>
-                <Code2 size={16} /> Repository pending
-              </ButtonLink>
-            </div>
-            <a className="back-link" href="/#projects">
-              <ArrowLeft size={15} /> Back to projects
-            </a>
-          </div>
-          <PlaceholderImage
-            label={`${project.title} cover screenshot`}
-            accent={project.accent}
-            src={portfolioAssets.projectScreenshots[project.slug]?.[0]}
-            tall
-          />
-        </section>
+  const hasChallenges = Boolean(project.challenges?.length)
+  const hasOutcomes = Boolean(project.results?.length || project.learnings?.length)
+  const showJourney = hasTimeline || hasChallenges || hasOutcomes
+  const journeyCardKinds = [
+    ...(hasTimeline ? ["timeline"] : []),
+    ...(hasChallenges ? ["challenges"] : []),
+    ...(hasOutcomes ? ["outcomes"] : []),
+  ]
+  const journeyCardNumber = (kind: string) => journeyCardKinds.indexOf(kind) + 1
+  const periodBadge = projectPeriod
+    ? `${formatProjectPeriodDate(projectPeriod.start)} – ${formatProjectPeriodDate(projectPeriod.end)}`
+    : undefined
+  const revealProps = reduceMotion ? {} : {
+    initial: { opacity: 0, y: 18 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.12 },
+    transition: { duration: 0.45 },
+  }
 
-        <section className="case-section overview-grid">
-          <SectionIntro
-            label="01 · Project overview"
-            title="A focused digital solution."
-          />
-          <div className="case-copy">
-            <p className="lead">{project.description}</p>
-            <p>
-              <strong>Purpose.</strong> {project.objective}
-            </p>
-            <p>
-              <strong>Target users.</strong> The intended audience follows
-              directly from the project’s purpose. Specific user research
-              details are not yet supplied.
-            </p>
-          </div>
-        </section>
+  return <>
+    <Header />
+    <motion.main className="project-detail-page" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.35 }}>
+      <nav className="project-breadcrumb" aria-label="Breadcrumb">
+        <Link to="/#projects"><ArrowLeft size={15} /> All projects</Link><span aria-hidden="true">/</span><span>{project.shortTitle}</span>
+      </nav>
 
-        <section className="case-section section-sand">
-          <SectionIntro
-            label="02 · Objectives & features"
-            title="What the product is designed to do."
-          />
-          <div className="feature-grid">
-            {project.features.map((feature, i) => (
-              <article className="feature-card" key={feature}>
-                <span>0{i + 1}</span>
-                <Sparkles size={20} />
-                <h3>{feature}</h3>
-                <p>
-                  A core capability identified from the project’s verified
-                  description and technology stack.
-                </p>
-              </article>
-            ))}
+      <section className="project-hero">
+        <div className="project-hero-copy">
+          <Eyebrow>{String(index + 1).padStart(2, "0")} / {project.category}</Eyebrow>
+          <Title as="h1">{project.title}</Title>
+          <p>{project.description}</p>
+          <div className="project-hero-actions">
+            {project.liveUrl && <ButtonLink to={project.liveUrl} external><ExternalLink size={16} /> Live Demo</ButtonLink>}
+            {project.githubUrl && <ButtonLink to={project.githubUrl} variant="outline" external><Code2 size={16} /> GitHub Repository</ButtonLink>}
           </div>
-        </section>
+          <div className="project-hero-meta">{project.stack.slice(0, 3).map((technology) => <span key={technology}>{technology}</span>)}{displayedStatus && <span>{displayedStatus}</span>}</div>
+        </div>
+        {screenshots[0] && <motion.figure className="project-hero-visual" initial={reduceMotion ? false : { opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduceMotion ? 0 : 0.55 }}>
+          <img src={screenshots[0]} alt={`${project.title} interface preview`} /><figcaption>{project.shortTitle} · Project preview</figcaption>
+        </motion.figure>}
+      </section>
 
-        <section className="case-section">
-          <div className="two-column-heading">
-            <SectionIntro
-              label="03 · UI/UX design"
-              title="Clear structure, purposeful interaction."
-            />
-            <p>
-              Interface decisions prioritize readable content, direct actions
-              and responsive behavior. Detailed design rationale and original
-              design files can be added when available.
-            </p>
-          </div>
-          <Gallery
-            title={project.shortTitle}
-            accent={project.accent}
-            images={portfolioAssets.projectScreenshots[project.slug]}
-          />
-        </section>
+      {screenshots.length > 0 && <motion.section className="case-section project-section" {...revealProps}>
+        <SectionIntro label="01 / Screenshots" title="The project, in view." />
+        <ProjectScreenshotGallery title={project.shortTitle} images={screenshots} />
+      </motion.section>}
 
-        <section className="case-section section-dark">
-          <SectionIntro
-            label="04 · Workflow & architecture"
-            title="How the experience connects."
-            light
-          />
-          <div className="workflow">
-            {project.workflow.map((step, i) => (
-              <div className="workflow-step" key={step}>
-                <span>0{i + 1}</span>
-                <p>{step}</p>
-                {i < project.workflow.length - 1 && <ArrowRight />}
-              </div>
-            ))}
-          </div>
-          <div className="architecture">
-            {architecture.map((layer, i) => {
-              const Icon =
-                i === 0
-                  ? Layers3
-                  : i === 1
-                    ? Server
-                    : i === 2
-                      ? Database
-                      : Sparkles
-              return (
-                <div className="architecture-node" key={layer}>
-                  <Icon />
-                  <strong>{layer}</strong>
-                  <small>
-                    {i === 0
-                      ? "Frontend"
-                      : i === 1
-                        ? "Logic"
-                        : "Data & services"}
-                  </small>
-                </div>
-              )
-            })}
-          </div>
-          <p className="architecture-note">
-            Architecture reflects the supplied stack only; service-specific
-            implementation details remain editable.
-          </p>
-        </section>
+      <motion.section className="case-section section-sand project-overview" {...revealProps}>
+        <SectionIntro label="02 / Project overview" title="Purpose and context." />
+        <div className="project-overview-copy"><p>{project.description}</p>
+          {project.problemStatement && <div><span>PROBLEM STATEMENT</span><p>{project.problemStatement}</p></div>}
+          {project.solution && <div><span>SOLUTION</span><p>{project.solution}</p></div>}
+          {project.objective && <div><span>PROJECT OBJECTIVE</span><p>{project.objective}</p></div>}
+        </div>
+      </motion.section>
 
-        <section className="case-section">
-          <SectionIntro
-            label="05 · Technology stack"
-            title="Tools and their role."
-          />
-          <div className="stack-table stack-table-branded">
-            {project.stack.map((technology, i) => (
-              <div key={technology}>
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                <strong>
-                  <TechLogo name={technology} size={25} />
-                  {technology}
-                </strong>
-                <p>
-                  {i < 3
-                    ? "Core project technology"
-                    : "Supporting service / platform"}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
+      {project.architecture && project.architecture.length > 0 && <motion.section className="case-section project-section" {...revealProps}>
+        <SectionIntro label="03 / System architecture" title="How the platform is structured." />
+        <div className="project-workflow">{project.architecture.map((step, i) => <article className="project-workflow-step" key={`${i}-${step}`}>
+          <span>{String(i + 1).padStart(2, "0")}</span><p>{step}</p>{i < project.architecture!.length - 1 && <ArrowRight aria-hidden="true" />}
+        </article>)}</div>
+      </motion.section>}
 
-        <section className="case-section section-sand">
-          <SectionIntro
-            label="06 · Development record"
-            title="Timeline, challenges & learning."
-          />
-          <div className="record-grid">
-            <article>
-              <h3>Development timeline</h3>
-              <p>Start date · Editable placeholder</p>
-              <p>End date · Editable placeholder</p>
-              <p>Duration · Editable placeholder</p>
-              <Tag>Status pending verification</Tag>
-            </article>
-            <article>
-              <h3>Challenges & solutions</h3>
-              <p>
-                Real implementation challenges and their solutions have not been
-                supplied. This area is ready for verified project notes.
-              </p>
-            </article>
-            <article>
-              <h3>Results & learnings</h3>
-              <p>
-                Outcome metrics and first-hand learnings have not been supplied.
-                Add verified reflections here without changing the layout.
-              </p>
-            </article>
-          </div>
-        </section>
+      {project.workflow.length > 0 && <motion.section className="case-section project-section" {...revealProps}>
+        <SectionIntro label={project.architecture?.length ? "04 / Workflow" : "03 / Workflow"} title="How the experience connects." />
+        <div className="project-workflow">{project.workflow.map((step, i) => <article className="project-workflow-step" key={`${i}-${step}`}>
+          <span>{String(i + 1).padStart(2, "0")}</span><p>{step}</p>{i < project.workflow.length - 1 && <ArrowRight aria-hidden="true" />}
+        </article>)}</div>
+        {project.workflowImage && <figure className="project-workflow-image"><img src={project.workflowImage} alt={`${project.title} workflow diagram`} loading="lazy" /></figure>}
+      </motion.section>}
 
-        <nav className="case-pagination" aria-label="Project pagination">
-          <Link to={`/projects/${previous.slug}`}>
-            <ChevronLeft />
-            <span>
-              Previous project<small>{previous.shortTitle}</small>
-            </span>
-          </Link>
-          <Link to={`/projects/${next.slug}`}>
-            <span>
-              Next project<small>{next.shortTitle}</small>
-            </span>
-            <ChevronRight />
-          </Link>
-        </nav>
-      </motion.main>
-    </>
-  )
+      {project.stack.length > 0 && <motion.section className="case-section section-sand project-section" {...revealProps}>
+        <SectionIntro label={project.architecture?.length ? "05 / Technology" : "04 / Technology"} title="Tools behind the experience." />
+        <div className="project-tech-grid">{project.stack.map((technology, i) => <div className="project-tech-item" key={technology}><span>{String(i + 1).padStart(2, "0")}</span><TechLogo name={technology} size={23} /><strong>{technology}</strong></div>)}</div>
+      </motion.section>}
+
+      {project.features.length > 0 && <motion.section className="case-section project-section" {...revealProps}>
+        <SectionIntro label={project.architecture?.length ? "06 / Features" : "05 / Features"} title="What the project delivers." />
+        <div className="project-feature-list">{project.features.map((feature, i) => {
+          const iconName = project.featureIcons?.[i]
+          const Icon = iconName && iconName in featureIconMap ? featureIconMap[iconName as keyof typeof featureIconMap] : null
+          const description = project.featureDescriptions?.[i]
+          return <article className="project-feature" key={`${i}-${feature}`}><span>{String(i + 1).padStart(2, "0")}</span><div>{Icon && <Icon size={19} aria-hidden="true" />}<h3>{feature}</h3>{description && <p>{description}</p>}</div></article>
+        })}</div>
+      </motion.section>}
+
+      {showJourney && <motion.section className="case-section section-sand project-journey" {...revealProps}>
+        <SectionIntro label={project.architecture?.length ? "07 / Development journey" : "06 / Development journey"} title="The work behind the project." />
+        <div className="project-journey-grid">
+          {hasTimeline && <ProjectJourneyCard number={journeyCardNumber("timeline")} category={project.category} badge={displayedStatus ?? periodBadge} title="Development period"><div className="project-date-timeline">
+            <motion.span className="project-date-timeline-line" aria-hidden="true" initial={reduceMotion ? false : { scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: reduceMotion ? 0 : 0.55, ease: "easeOut" }} />
+            {timelineEvents.map((event, eventIndex) => <motion.div className={`project-date-event ${event.label === "CURRENT" ? "is-current" : ""}`} key={`${event.label}-${event.date}`} initial={reduceMotion ? false : { opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ delay: reduceMotion ? 0 : eventIndex * 0.1, duration: reduceMotion ? 0 : 0.35 }}>
+              <span className="project-date-event-marker" aria-hidden="true" />
+              <div><small>{event.label}</small><strong>{event.date}</strong><p>{event.title}</p></div>
+            </motion.div>)}
+          </div></ProjectJourneyCard>}
+          {hasChallenges && <ProjectJourneyCard number={journeyCardNumber("challenges")} category={project.category} badge={String(project.challenges?.length ?? 0)} title="Problem solving"><div className="project-challenges">{project.challenges?.map((challenge, i) => <div key={`${i}-${challenge}`}><p>{challenge}</p>{project.solutions?.[i] && <p className="project-solution">{project.solutions[i]}</p>}</div>)}</div></ProjectJourneyCard>}
+          {hasOutcomes && <ProjectJourneyCard number={journeyCardNumber("outcomes")} category={project.category} badge={String((project.results?.length ?? 0) + (project.learnings?.length ?? 0))} title="Outcomes"><div className="project-journey-outcomes">{project.results?.map((result, i) => <p key={`result-${i}`}>{result}</p>)}{project.learnings?.map((learning, i) => <p className="project-learning" key={`learning-${i}`}>{learning}</p>)}</div></ProjectJourneyCard>}
+        </div>
+      </motion.section>}
+
+      {related.length > 0 && <section className="case-section project-related-section">
+        <div className="project-related-heading"><SectionIntro label="Continue exploring" title="More selected projects." /><Link to="/#projects">All projects <ArrowRight size={15} /></Link></div>
+        <div className="project-related-grid">{related.map((item) => {
+          const image = screenshotMap[item.slug]?.[0]
+          return <Link className="project-related-card" to={`/projects/${item.slug}`} key={item.slug}>{image && <img src={image} alt={`${item.shortTitle} project preview`} loading="lazy" />}<span>{item.category}</span><h3>{item.shortTitle}</h3><p>{item.description}</p><b>View project <ArrowRight size={14} /></b></Link>
+        })}</div>
+      </section>}
+
+      <nav className="case-pagination" aria-label="Project pagination">
+        <Link to={`/projects/${previous.slug}`}><ChevronLeft /><span>Previous project<small>{previous.shortTitle}</small></span></Link>
+        <Link to={`/projects/${next.slug}`}><span>Next project<small>{next.shortTitle}</small></span><ChevronRight /></Link>
+      </nav>
+    </motion.main>
+  </>
 }
 
+function getYearMetrics(year: EducationYear) {
+  return [
+    {
+      label: "Marks obtained",
+      value:
+        year.obtainedMarks === null
+          ? ""
+          : year.obtainedMarks.toLocaleString("en-IN"),
+    },
+    {
+      label: "Total marks",
+      value:
+        year.totalMarks === null ? "" : year.totalMarks.toLocaleString("en-IN"),
+    },
+    { label: "Percentage", value: year.percentage },
+    { label: "SGPA", value: year.sgpa },
+    { label: "CGPA", value: year.cgpa },
+  ].filter((metric) => metric.value)
+}
 
 export function EducationDetail() {
   const { slug } = useParams()
   const item = education.find((entry) => entry.slug === slug)
+  const reduceMotion = useReducedMotion() ?? false
 
   const [selectedYear, setSelectedYear] = useState(0)
-  const [previewOpen, setPreviewOpen] = useState(false)
+  const [previewOpen, setPreviewOpen] = useState(
+    Boolean(item?.marksheetPdf || item?.academicYears?.[0]?.pdf),
+  )
 
   useEffect(() => {
     if (item) {
-      document.title = `${item.qualification} · Shrikrishna Sutar`
+      document.title = `${item.qualification} Â· Shrikrishna Sutar`
     }
 
     window.scrollTo(0, 0)
     setSelectedYear(0)
-    setPreviewOpen(false)
+    setPreviewOpen(Boolean(item?.marksheetPdf || item?.academicYears?.[0]?.pdf))
   }, [item])
 
   if (!item) return <NotFound type="Education record" />
@@ -412,6 +399,33 @@ export function EducationDetail() {
 
   const years = item.academicYears ?? []
   const selectedRecord = years[selectedYear]
+  const selectedYearMetrics = selectedRecord
+    ? getYearMetrics(selectedRecord)
+    : []
+  const educationIndex = education.indexOf(item)
+  const previousEducation = education[educationIndex - 1]
+  const nextEducation = education[educationIndex + 1]
+  const performanceMetrics = isDegree
+    ? [
+        { label: "Final CGPA", value: beAcademicRecord.cgpa },
+        { label: "Fourth-year SGPA", value: beAcademicRecord.fourthYearSgpa },
+        {
+          label: "Recorded semesters",
+          value: String(beAcademicRecord.semesters.length).padStart(2, "0"),
+        },
+        { label: "Study period", value: item.period },
+      ]
+    : isDiploma
+      ? [
+          { label: "Overall result", value: item.status },
+          { label: "Academic year records", value: String(years.length) },
+          { label: "Study period", value: item.period },
+        ]
+      : [
+          { label: "Overall result", value: item.status },
+          { label: "Qualification", value: item.qualification },
+          { label: "Study period", value: item.period },
+        ]
 
   const pdfTitle = isSsc
     ? "SSC Marksheet"
@@ -419,21 +433,30 @@ export function EducationDetail() {
 
   return (
     <>
-      <DetailHeader />
+      <Header />
 
       <motion.main
-        initial={{ opacity: 0 }}
+        className="education-detail-page"
+        initial={reduceMotion ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.45 }}
+        transition={{ duration: reduceMotion ? 0.01 : 0.45 }}
       >
+        <nav className="education-breadcrumb" aria-label="Education navigation">
+          <Link to="/#education">
+            <ArrowLeft size={15} />
+            Back to Education
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{item.qualification}</span>
+        </nav>
         {/* Academic Hero */}
-        <section className="academic-hero">
-          <div>
-            <Eyebrow>Academic record</Eyebrow>
+        <section className="academic-hero education-academic-hero">
+          <div className="education-academic-copy">
+            <Eyebrow>Academic profile</Eyebrow>
             <Title as="h1">{item.qualification}</Title>
 
-            <p>{item.institution}</p>
-            <p>{item.board}</p>
+            <p className="education-institution-name">{item.institution}</p>
+            <p className="education-board-name">{item.board}</p>
 
             <div className="button-row">
               <Tag>{item.status}</Tag>
@@ -441,9 +464,12 @@ export function EducationDetail() {
             </div>
           </div>
 
-          <div className="academic-logos">
+          <div className="academic-logos education-academic-logos">
             {item.institutionLogo && (
               <div className="academic-logo">
+                <small className="academic-logo-kind">
+                  {isSsc ? "School" : "Institution"}
+                </small>
                 <img
                   src={item.institutionLogo}
                   alt={`${item.institution} logo`}
@@ -457,6 +483,9 @@ export function EducationDetail() {
 
             {item.universityLogo && (
               <div className="academic-logo">
+                <small className="academic-logo-kind">
+                  {isSsc ? "Board" : isDiploma ? "Technical board" : "University"}
+                </small>
                 <img
                   src={item.universityLogo}
                   alt={`${item.board} logo`}
@@ -470,30 +499,16 @@ export function EducationDetail() {
           </div>
         </section>
 
-        {/* BE Overall Summary */}
-        {isDegree && (
-          <section className="academic-summary">
-            <div>
-              <span>Final CGPA</span>
-              <strong>9.08</strong>
-            </div>
-
-            <div>
-              <span>Fourth-year SGPA</span>
-              <strong>9.45</strong>
-            </div>
-
-            <div>
-              <span>Total semesters</span>
-              <strong>08</strong>
-            </div>
-
-            <div>
-              <span>Graduation year</span>
-              <strong>2026</strong>
-            </div>
-          </section>
-        )}
+        <section className="education-performance-strip" aria-label="Academic performance summary">
+          {performanceMetrics
+            .filter((metric) => metric.value)
+            .map((metric) => (
+              <div key={metric.label}>
+                <span>{metric.label}</span>
+                <strong>{metric.value}</strong>
+              </div>
+            ))}
+        </section>
 
         {/* BE and Diploma Records */}
         {(isDegree || isDiploma) && (
@@ -518,16 +533,16 @@ export function EducationDetail() {
                   }`}
                   onClick={() => {
                     setSelectedYear(index)
-                    setPreviewOpen(false)
+                    setPreviewOpen(Boolean(year.pdf))
                   }}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.4,
-                    delay: index * 0.08,
+                    duration: reduceMotion ? 0.01 : 0.35,
+                    delay: reduceMotion ? 0 : index * 0.06,
                   }}
-                  whileHover={{ y: -5 }}
+                  whileHover={reduceMotion ? undefined : { y: -3 }}
                   aria-pressed={selectedYear === index}
                 >
                   <div className="year-card-top">
@@ -540,35 +555,16 @@ export function EducationDetail() {
                   <h3>{year.title}</h3>
                   <p>{year.semesters}</p>
 
-                  <div className="year-card-metrics">
-                    <div>
-                      <span>Obtained marks</span>
-                      <strong>
-                        {year.obtainedMarks !== null
-                          ? year.obtainedMarks.toLocaleString("en-IN")
-                          : "—"}
-                      </strong>
+                  {getYearMetrics(year).length > 0 && (
+                    <div className="year-card-metrics">
+                      {getYearMetrics(year).map((metric) => (
+                        <div key={metric.label}>
+                          <span>{metric.label}</span>
+                          <strong>{metric.value}</strong>
+                        </div>
+                      ))}
                     </div>
-
-                    <div>
-                      <span>Total marks</span>
-                      <strong>
-                        {year.totalMarks !== null
-                          ? year.totalMarks.toLocaleString("en-IN")
-                          : "—"}
-                      </strong>
-                    </div>
-
-                    <div>
-                      <span>Percentage</span>
-                      <strong>{year.percentage || "—"}</strong>
-                    </div>
-
-                    <div>
-                      <span>SGPA</span>
-                      <strong>{year.sgpa || "—"}</strong>
-                    </div>
-                  </div>
+                  )}
 
                   <div className="year-card-footer">
                     <span>
@@ -590,7 +586,7 @@ export function EducationDetail() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.35 }}
+                  transition={{ duration: reduceMotion ? 0.01 : 0.3 }}
                 >
                   {/* Selected Year Heading */}
                   <div className="selected-year-heading">
@@ -608,40 +604,17 @@ export function EducationDetail() {
                   </div>
 
                   {/* Academic Metrics */}
-                  <div className="year-detail-metrics">
-                    <div>
-                      <span>Total maximum marks</span>
-                      <strong>
-                        {selectedRecord.totalMarks !== null
-                          ? selectedRecord.totalMarks.toLocaleString("en-IN")
-                          : "Not available"}
-                      </strong>
+                  {selectedYearMetrics.length > 0 && (
+                    <div className="year-detail-metrics">
+                      {selectedYearMetrics.map((metric) => (
+                        <div key={metric.label}>
+                          <span>{metric.label}</span>
+                          <strong>{metric.value}</strong>
+                        </div>
+                      ))}
                     </div>
+                  )}
 
-                    <div>
-                      <span>Marks obtained</span>
-                      <strong>
-                        {selectedRecord.obtainedMarks !== null
-                          ? selectedRecord.obtainedMarks.toLocaleString("en-IN")
-                          : "Not available"}
-                      </strong>
-                    </div>
-
-                    <div>
-                      <span>Percentage</span>
-                      <strong>{selectedRecord.percentage || "—"}</strong>
-                    </div>
-
-                    <div>
-                      <span>SGPA</span>
-                      <strong>{selectedRecord.sgpa || "—"}</strong>
-                    </div>
-
-                    <div>
-                      <span>CGPA</span>
-                      <strong>{selectedRecord.cgpa || "—"}</strong>
-                    </div>
-                  </div>
 
                   {/* PDF Actions */}
                   {selectedRecord.pdf ? (
@@ -709,7 +682,7 @@ export function EducationDetail() {
                           y: 15,
                         }}
                         transition={{
-                          duration: 0.45,
+                          duration: reduceMotion ? 0.01 : 0.3,
                           ease: [0.22, 1, 0.36, 1],
                         }}
                         style={{ overflow: "hidden" }}
@@ -717,6 +690,9 @@ export function EducationDetail() {
                         <PdfPreview
                           pdfUrl={selectedRecord.pdf}
                           title={pdfTitle}
+                        downloadOriginal
+                        showOriginalFilename
+                        reduceMotion={reduceMotion}
                         />
                       </motion.div>
                     )}
@@ -736,20 +712,20 @@ export function EducationDetail() {
               copy="Explore your SSC academic performance and original marksheet."
             />
 
-            <div className="ssc-summary">
+            <div className="education-performance-strip">
               <div>
-                <span>Overall percentage</span>
-                <strong>78.60%</strong>
+                <span>Overall result</span>
+                <strong>{item.status}</strong>
               </div>
 
               <div>
                 <span>Qualification</span>
-                <strong>SSC (10th)</strong>
+                <strong>{item.qualification}</strong>
               </div>
 
               <div>
-                <span>Passing period</span>
-                <strong>March 2018</strong>
+                <span>Study period</span>
+                <strong>{item.period}</strong>
               </div>
             </div>
 
@@ -814,7 +790,7 @@ export function EducationDetail() {
                         y: 15,
                       }}
                       transition={{
-                        duration: 0.45,
+                        duration: reduceMotion ? 0.01 : 0.3,
                         ease: [0.22, 1, 0.36, 1],
                       }}
                       style={{ overflow: "hidden" }}
@@ -822,6 +798,9 @@ export function EducationDetail() {
                       <PdfPreview
                         pdfUrl={item.marksheetPdf}
                         title="SSC Marksheet"
+                        downloadOriginal
+                        showOriginalFilename
+                        reduceMotion={reduceMotion}
                       />
                     </motion.div>
                   )}
@@ -834,6 +813,28 @@ export function EducationDetail() {
             )}
           </section>
         )}
+        <nav className="education-pagination" aria-label="Other education records">
+          {previousEducation ? (
+            <Link to={`/education/${previousEducation.slug}`}>
+              <ChevronLeft size={18} />
+              <span>
+                Previous record
+                <small>{previousEducation.qualification}</small>
+              </span>
+            </Link>
+          ) : (
+            <span aria-hidden="true" />
+          )}
+          {nextEducation && (
+            <Link to={`/education/${nextEducation.slug}`}>
+              <span>
+                Next record
+                <small>{nextEducation.qualification}</small>
+              </span>
+              <ChevronRight size={18} />
+            </Link>
+          )}
+        </nav>
       </motion.main>
     </>
   )
@@ -843,137 +844,57 @@ export function EducationDetail() {
 export function ExperienceDetail() {
   const { slug } = useParams()
   const item = experiences.find((entry) => entry.slug === slug)
-  const [preview, setPreview] = useState(false)
+  const reduceMotion = useReducedMotion() ?? false
   useEffect(() => {
-    if (item)
-      document.title = `${item.role} at ${item.organization} · Shrikrishna Sutar`
+    if (item) document.title = `${item.role} at ${item.organization} · Shrikrishna Sutar`
     window.scrollTo(0, 0)
   }, [item])
   if (!item) return <NotFound type="Experience" />
-  return (
-    <>
-      <DetailHeader />
-      <motion.main
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.45 }}
-      >
-        <section className="experience-hero">
-          <div className="organization-logo">
-            Organization
-            <br />
-            logo placeholder
+
+  const isContribution = item.type === "Open Source Contribution"
+  const revealProps = reduceMotion ? {} : {
+    initial: { opacity: 0, y: 16 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.12 },
+    transition: { duration: 0.42 },
+  }
+
+  return <>
+    <Header />
+    <motion.main className="experience-detail-page" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.35 }}>
+      <nav className="experience-detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="/#experience"><ArrowLeft size={15} /> Experience & contributions</a><span aria-hidden="true">/</span><span>{item.organization}</span>
+      </nav>
+      <motion.section className="experience-hero experience-detail-hero" {...(reduceMotion ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.45 } })}>
+        <div className="experience-detail-copy">
+          <Eyebrow>{item.type} / {item.date}</Eyebrow>
+          <Title as="h1">{item.role}</Title>
+          <p className="experience-org">{item.organization}</p>
+          <p className="experience-detail-description">{item.description}</p>
+          <div className="experience-detail-metadata">
+            {item.date && <div><span>{isContribution ? "YEAR" : "DURATION"}</span><strong>{isContribution ? item.date : item.duration ? `${item.date} · ${item.duration}` : item.date}</strong></div>}
+            {item.location && <div><span>LOCATION</span><strong>{item.location}</strong></div>}
+            <div><span>TYPE</span><strong>{item.type}</strong></div>
           </div>
-          <div>
-            <Eyebrow>
-              {item.type} · {item.date}
-            </Eyebrow>
-            <Title as="h1">{item.role}</Title>
-            <p className="experience-org">{item.organization}</p>
-            <p>{item.description}</p>
-            <div className="tag-list tech-badge-list">
-              {item.keywords.map((keyword) => (
-                <TechBadge compact key={keyword} name={keyword} />
-              ))}
-            </div>
-          </div>
-        </section>
-        <section className="case-section overview-grid">
-          <SectionIntro
-            label="01 · Organization & role"
-            title="Contribution with community impact."
-          />
-          <div className="case-copy">
-            <p className="lead">{item.description}</p>
-            <p>
-              <strong>Employment type.</strong> {item.type}
-            </p>
-            <p>
-              <strong>Dates, duration & location.</strong> Editable placeholders
-              — not supplied.
-            </p>
-            <p>
-              <strong>Organization overview.</strong> A verified organization
-              profile has not been supplied.
-            </p>
-          </div>
-        </section>
-        <section className="case-section section-sand">
-          <SectionIntro
-            label="02 · Responsibilities"
-            title="How I contributed."
-          />
-          <div className="responsibility-list">
-            {item.responsibilities.map((responsibility) => (
-              <div key={responsibility}>
-                <Check size={18} />
-                <span>{responsibility}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-        <section className="case-section">
-          <SectionIntro
-            label="03 · Achievements & outcomes"
-            title="Verified impact, when available."
-          />
-          <div className="record-grid">
-            <article>
-              <h3>Outcomes</h3>
-              <p>Editable placeholder — add verified contribution outcomes.</p>
-            </article>
-            <article>
-              <h3>Skills developed</h3>
-              <div className="tag-list tech-badge-list">
-                {item.keywords.map((keyword) => (
-                  <TechBadge compact key={keyword} name={keyword} />
-                ))}
-              </div>
-            </article>
-            <article>
-              <h3>Verification</h3>
-              <p>Certificate ID and verification link not supplied.</p>
-            </article>
-          </div>
-        </section>
-        <section className="case-section section-dark">
-          <SectionIntro
-            label="04 · Certificate gallery"
-            title="Contribution credentials."
-            light
-          />
-          <button
-            className="certificate-large"
-            onClick={() => setPreview(true)}
-          >
-            <PlaceholderImage label={`${item.organization} certificate`} tall />
-            <span>
-              View certificate placeholder <Maximize2 size={16} />
-            </span>
-          </button>
-        </section>
-        <AnimatePresence>
-          {preview && (
-            <motion.div
-              className="lightbox"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-            >
-              <button
-                className="lightbox-close"
-                onClick={() => setPreview(false)}
-              >
-                <X />
-              </button>
-              <div className="lightbox-content">
-                <PlaceholderImage label="Certificate image" tall />
-                <p>Actual certificate image not supplied</p>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.main>
-    </>
-  )
+        </div>
+        <div className="experience-detail-logo">
+          {item.organizationLogo ? <img src={item.organizationLogo} alt={`${item.organization} logo`} /> : <span>{item.organization}</span>}
+          <small>ORGANIZATION</small>
+        </div>
+      </motion.section>
+      {item.responsibilities.length > 0 && <motion.section className="case-section experience-detail-section" {...revealProps}>
+        <SectionIntro label="01 / Responsibilities" title={isContribution ? "Contribution and responsibilities." : "How I contributed."} />
+        <ul className="experience-detail-responsibilities">{item.responsibilities.map((responsibility) => <li key={responsibility}><Check size={17} aria-hidden="true" /><span>{responsibility}</span></li>)}</ul>
+      </motion.section>}
+      {item.keywords.length > 0 && <motion.section className="case-section section-sand experience-detail-section" {...revealProps}>
+        <SectionIntro label="02 / Skills and technologies" title="Relevant skills." />
+        <div className="tag-list tech-badge-list experience-detail-keywords">{item.keywords.map((keyword) => <TechBadge compact key={keyword} name={keyword} />)}</div>
+      </motion.section>}
+      {item.certificate && <motion.section className="case-section experience-detail-section" {...revealProps}>
+        <SectionIntro label="03 / Supporting document" title={isContribution ? "Contribution certificate." : "Internship certificate."} />
+        {item.certificate.toLowerCase().endsWith(".pdf") ? <PdfPreview pdfUrl={item.certificate} title={`${item.organization} certificate`} /> : <a className="experience-certificate" href={item.certificate} target="_blank" rel="noopener noreferrer"><img src={item.certificate} alt={`${item.organization} supporting document`} /></a>}
+      </motion.section>}
+      <nav className="experience-detail-pagination" aria-label="Experience navigation"><a href="/#experience"><ArrowLeft size={16} /> Back to experience</a></nav>
+    </motion.main>
+  </>
 }

@@ -10,6 +10,7 @@ import {
   Maximize2,
   ExternalLink,
   FileText,
+  Download,
   RotateCcw,
 } from "lucide-react"
 
@@ -24,9 +25,21 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 type PdfPreviewProps = {
   pdfUrl: string
   title: string
+  downloadOriginal?: boolean
+  showOriginalFilename?: boolean
+  reduceMotion?: boolean
 }
 
-export function PdfPreview({ pdfUrl, title }: PdfPreviewProps) {
+export function PdfPreview({
+  pdfUrl,
+  title,
+  downloadOriginal = false,
+  showOriginalFilename = false,
+  reduceMotion = false,
+}: PdfPreviewProps) {
+  const documentFileName = decodeURIComponent(
+    pdfUrl.split("?")[0].split("/").pop() || `${title}.pdf`,
+  )
   const containerRef = useRef<HTMLDivElement>(null)
 
   const [pageNumber, setPageNumber] = useState(1)
@@ -135,7 +148,11 @@ export function PdfPreview({ pdfUrl, title }: PdfPreviewProps) {
 
           <div>
             <h4>{title}</h4>
-            <span>Original academic document</span>
+            <span title={showOriginalFilename ? documentFileName : undefined}>
+              {showOriginalFilename
+                ? documentFileName
+                : "Original academic document"}
+            </span>
           </div>
         </div>
 
@@ -149,6 +166,17 @@ export function PdfPreview({ pdfUrl, title }: PdfPreviewProps) {
         >
           <ExternalLink size={17} />
         </a>
+        {downloadOriginal && (
+          <a
+            href={pdfUrl}
+            download={documentFileName}
+            className="pdf-download-link"
+            title="Download original PDF"
+            aria-label={`Download ${documentFileName}`}
+          >
+            <Download size={17} />
+          </a>
+        )}
       </div>
 
       {/* PDF Toolbar */}
@@ -261,8 +289,8 @@ export function PdfPreview({ pdfUrl, title }: PdfPreviewProps) {
                   className="pdf-animated-page"
                   initial={{
                     opacity: 0,
-                    x: direction * 45,
-                    rotateY: direction * -7,
+                    x: reduceMotion ? 0 : direction * 32,
+                    rotateY: reduceMotion ? 0 : direction * -4,
                   }}
                   animate={{
                     opacity: 1,
@@ -271,11 +299,11 @@ export function PdfPreview({ pdfUrl, title }: PdfPreviewProps) {
                   }}
                   exit={{
                     opacity: 0,
-                    x: direction * -35,
-                    rotateY: direction * 5,
+                    x: reduceMotion ? 0 : direction * -24,
+                    rotateY: reduceMotion ? 0 : direction * 3,
                   }}
                   transition={{
-                    duration: 0.38,
+                    duration: reduceMotion ? 0.01 : 0.3,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
