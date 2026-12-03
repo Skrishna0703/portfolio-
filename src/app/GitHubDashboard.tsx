@@ -227,7 +227,7 @@ export function GitHubDashboard() {
       </div>
 
       <div className="gh-repo-bar">
-        <div className="gh-repo-identity"><BrandGitHubIcon /><strong>{data?.repo.full_name ?? "Skrishna0703 / Food-Del"}</strong><span className="gh-public-label">{data ? (data.repo.private ? "PRIVATE" : "PUBLIC") : "GITHUB"}</span><span className="gh-live-label"><i /> LIVE</span></div>
+        <div className="gh-repo-identity"><BrandGitHubIcon /><strong>{data?.repo.full_name ?? "Skrishna0703 / Food-Del"}</strong><span className="gh-public-label">{data ? (data.repo.private ? "PRIVATE" : "PUBLIC") : "GITHUB"}</span><span className={`gh-live-label${data ? "" : error ? " gh-live-error" : " gh-live-pending"}`}><i /> {data ? "LIVE" : error ? "UNAVAILABLE" : "CONNECTING"}</span></div>
         <div className="gh-refresh-meta">{loading ? "Refreshing GitHub data…" : lastRefreshed ? `Updated ${lastRefreshed}` : "Waiting for GitHub data"}<button type="button" onClick={() => void refresh(true)} disabled={loading} aria-label="Refresh GitHub analytics"><RefreshCw size={15} className={loading ? "gh-spinning" : ""} /></button></div>
       </div>
 
@@ -253,6 +253,7 @@ export function GitHubDashboard() {
             <div className="gh-filter-tabs" role="group" aria-label="Filter pull requests">{(["all", "open", "merged", "closed"] as ListState[]).map((state) => <button key={state} type="button" aria-pressed={filter === state} onClick={() => { setFilter(state); setPrLimit(8) }}>{state}</button>)}</div>
             <div className="gh-activity-list">
               {filteredPulls.slice(0, prLimit).map((pull) => <a className="gh-activity-row" key={pull.number} href={pull.html_url} target="_blank" rel="noopener noreferrer">
+                {pull.user && <img className="gh-pr-avatar" src={pull.user.avatar_url} alt="" loading="lazy" />}
                 <div className="gh-activity-main"><strong>#{pull.number} · {pull.title}</strong><span>{pull.user?.login ?? "Deleted or unavailable account"} · opened {date(pull.created_at)} · updated {date(pull.updated_at)}</span></div>
                 <StateBadge state={pull.merged_at ? "merged" : pull.state} /><ArrowUpRight size={15} />
               </a>)}
@@ -291,7 +292,7 @@ export function GitHubDashboard() {
             <div className="gh-panel-heading"><div><span className="gh-panel-kicker">LATEST CHANGES</span><h3 id="gh-commits-title">Recent commits</h3></div><span className="gh-panel-total">{number(data.commitTotal)} total</span></div>
             <div className="gh-activity-list">
               {data.commits.items.slice(0, commitLimit).map((commit) => <a className="gh-commit-row" key={commit.sha} href={commit.html_url} target="_blank" rel="noopener noreferrer">
-                <span className="gh-commit-icon"><GitCommitHorizontal size={17} /></span><div className="gh-activity-main"><strong>{commit.commit.message.split("\n")[0]}</strong><span>{commit.author?.login ?? commit.commit.author?.name ?? "Author unavailable"} · {date(commit.commit.author?.date)} · <code>{commit.sha.slice(0, 7)}</code></span></div><ArrowUpRight size={15} />
+                <span className="gh-commit-icon"><GitCommitHorizontal size={17} /></span><div className="gh-activity-main"><strong>{commit.commit.message.split("\n")[0]}</strong><span>{commit.commit.author?.name ?? "Author name unavailable"}{commit.author ? ` · @${commit.author.login}` : " · GitHub account unavailable"} · {date(commit.commit.author?.date)} · <code>{commit.sha.slice(0, 7)}</code></span></div><ArrowUpRight size={15} />
               </a>)}
               {!data.commits.items.length && <p className="gh-empty">No commits were returned for the default branch.</p>}
             </div>

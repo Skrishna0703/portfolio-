@@ -2790,6 +2790,10 @@ body { font-size: 16px; }
 .gh-public-label, .gh-live-label { border: 1px solid var(--line); border-radius: 999px; color: var(--brown); font-family: var(--mono); font-size: 8px; letter-spacing: .07em; padding: 4px 8px; }
 .gh-live-label { align-items: center; color: #52734d; display: inline-flex; gap: 6px; }
 .gh-live-label i { background: #70935f; border-radius: 50%; height: 6px; width: 6px; }
+.gh-live-pending { color: var(--brown); }
+.gh-live-pending i { background: #b29c6d; }
+.gh-live-error { color: var(--terracotta); }
+.gh-live-error i { background: var(--terracotta); }
 .gh-refresh-meta { color: var(--brown); font-size: 10px; }
 .gh-refresh-meta button { align-items: center; background: transparent; border: 1px solid var(--line); border-radius: 8px; color: var(--coffee); cursor: pointer; display: inline-flex; height: 32px; justify-content: center; width: 32px; }
 .gh-refresh-meta button:hover { background: var(--ivory); color: var(--terracotta); }
@@ -2822,6 +2826,7 @@ body { font-size: 16px; }
 .gh-filter-tabs button:hover, .gh-filter-tabs button[aria-pressed="true"] { background: rgba(184,117,85,.1); border-color: rgba(184,117,85,.22); color: var(--terracotta); }
 .gh-activity-list { border-top: 1px solid var(--line); }
 .gh-activity-row, .gh-commit-row { align-items: center; border-bottom: 1px solid var(--line); color: inherit; display: flex; gap: 12px; min-height: 66px; padding: 12px 2px; transition: background .18s ease, padding .18s ease; }
+.gh-pr-avatar { border-radius: 50%; flex: 0 0 auto; height: 26px; object-fit: cover; width: 26px; }
 .gh-activity-row:hover, .gh-commit-row:hover { background: rgba(250,247,242,.78); padding-left: 8px; }
 .gh-activity-row > svg:last-child, .gh-commit-row > svg:last-child { color: var(--terracotta); flex: 0 0 auto; }
 .gh-activity-main { display: flex; flex: 1; flex-direction: column; gap: 6px; min-width: 0; }
