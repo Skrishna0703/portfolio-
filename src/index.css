@@ -1357,11 +1357,11 @@ body { font-size: 16px; }
 .ssc-subject-heading h3, .ssc-grade-results h3 { color: var(--espresso); font-family: var(--serif); font-size: 21px; font-weight: 600; margin: 4px 0 0; }
 .ssc-subject-heading > span { color: var(--brown); font-family: var(--mono); font-size: 9px; }
 .ssc-subject-table-wrap { overflow: hidden; }
-.ssc-subject-table { border-collapse: collapse; table-layout: fixed; width: 100%; }
+.ssc-subject-table { border-collapse: collapse; min-width: 0; table-layout: fixed; width: 100%; }
 .ssc-subject-table th, .ssc-subject-table td { border-bottom: 1px solid var(--line); padding: 13px 14px; text-align: left; }
 .ssc-subject-table thead th { background: rgba(184,117,85,.08); color: var(--brown); font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; }
 .ssc-subject-table thead th:first-child { width: 72%; }
-.ssc-subject-table tbody th { color: var(--espresso); font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+.ssc-subject-table tbody th { background: transparent; color: var(--espresso); font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
 .ssc-subject-table tbody td { color: var(--espresso); font-family: var(--mono); font-size: 12px; font-weight: 600; white-space: nowrap; }
 .ssc-grade-results { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 23px; }
 .ssc-grade-results ul { display: grid; gap: 9px 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 16px 0 0; padding: 0; }
